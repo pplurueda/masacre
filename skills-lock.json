@@ -1,20 +1,34 @@
 {
-  "version": 1,
   "skills": {
     "frontend-design": {
+      "computedHash": "a7c81a25c7ea1972f7049cd0282545c72ae92237c1b45ba7b1370fab498f5f9b",
       "source": "anthropics/skills",
-      "sourceType": "github",
-      "computedHash": "516bd2154eb843a8240e43d5b285229129853114ad7075a5e141e1c08e408c84"
+      "sourceType": "github"
+    },
+    "grill-me": {
+      "commit": "558baad362af1352fb24c7998d758ba15ed8d581",
+      "computedHash": "ab1acb9fbd9eaee03da254abb8a8de228d1e7a07475fe959da4a5eefa34ea4b9",
+      "skillPath": "skills/productivity/grill-me/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github"
+    },
+    "grilling": {
+      "commit": "558baad362af1352fb24c7998d758ba15ed8d581",
+      "computedHash": "d5a97de4772ce8bd340be2870235fe94a0c97ec19cfb33f1d9459d59a9dbbd40",
+      "skillPath": "skills/productivity/grilling/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github"
     },
     "javascript-sdk": {
+      "computedHash": "92ccdb17082ae2a4c1b2aa7ca0baeea780f64a67adee08c26872624f3b098025",
       "source": "inferen-sh/skills",
-      "sourceType": "github",
-      "computedHash": "7ae0b0fcbc128747f4a1c9e28c6f9ea04c0ade53688b9daad0ebd147a8322bd8"
+      "sourceType": "github"
     },
     "less-best-practices": {
+      "computedHash": "4d7f0cabe769b5a15d4a81d5aa45099a4ebc4b54d570333004e49b6f239b76b4",
       "source": "mindrally/skills",
-      "sourceType": "github",
-      "computedHash": "6505b2938e5081fe34403931387ec71ba6063e2a8bf5756927ab7a9ffa5320b7"
+      "sourceType": "github"
     }
-  }
+  },
+  "version": 2
 }
