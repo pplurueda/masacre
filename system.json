@@ -24,11 +24,18 @@
     ],
     "packs": [
         {
-            "id": "316-en-espanol",
-            "name": "316-en-espanol",
-            "label": "3:16 en Español",
-            "path": "packs/316-en-espanol",
+            "id": "items-en-espanol",
+            "name": "items-en-espanol",
+            "label": "Items en Español",
+            "path": "packs/items-en-espanol",
             "type": "Item"
+        },
+        {
+            "id": "escenas-en-espanol",
+            "name": "escenas-en-espanol",
+            "label": "Escenas en Español",
+            "path": "packs/escenas-en-espanol",
+            "type": "Scene"
         }
     ],
     "languages": [

@@ -1,0 +1,8 @@
+2026/12/30-23:43:13.634 4384 Recovering log #8
+2026/12/30-23:43:13.649 4384 Delete type=0 #8
+2026/12/30-23:43:13.649 4384 Delete type=3 #6
+2026/12/30-23:43:57.095 4890 Level-0 table #13: started
+2026/12/30-23:43:57.095 4890 Level-0 table #13: 0 bytes OK
+2026/12/30-23:43:57.101 4890 Delete type=0 #11
+2026/12/30-23:43:57.108 4890 Manual compaction at level-0 from '!scenes!7pnXrCtr19048cem' @ 72057594037927935 : 1 .. '!scenes.levels!lzMuKaWgLCKJ88Wm.defaultLevel0000' @ 0 : 0; will stop at (end)
+2026/12/30-23:43:57.108 4890 Manual compaction at level-1 from '!scenes!7pnXrCtr19048cem' @ 72057594037927935 : 1 .. '!scenes.levels!lzMuKaWgLCKJ88Wm.defaultLevel0000' @ 0 : 0; will stop at (end)
