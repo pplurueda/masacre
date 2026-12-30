@@ -1,0 +1,43 @@
+//main: ../masacre.less
+
+.masacre .estallido,
+.masacre-tarjeta .estallido {
+  display: grid;
+  place-items: center;
+  text-align: center;
+  background: var(--carne);
+  color: var(--tinta);
+  clip-path: var(--estallido);
+}
+
+.masacre .recuento {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  height: 196px;
+
+  .estallido {
+    width: 250px;
+    height: 176px;
+    align-content: center;
+
+    label { font: 400 17px/1 @titular; }
+    input { width: 140px; text-align: center; font: 400 66px/1 @titular; }
+  }
+
+  .placa-total {
+    position: absolute;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 7px 22px 9px;
+    background: var(--tinta);
+    color: var(--flota);
+    clip-path: var(--placa);
+    transform: rotate(-2deg);
+
+    label { font: 400 20px/1 @titular; }
+    input { width: 96px; font: 400 32px/1 @titular; color: var(--hueso); }
+  }
+}

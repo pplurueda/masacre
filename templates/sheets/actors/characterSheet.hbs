@@ -1,65 +1,37 @@
-{{!-- <!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hoja de Personaje - Tres Dieciséis</title>
-    <link rel="stylesheet" href="style.less">
-</head>
-<body> --}}
-
-<form class="{{cssClass}}">
-    <header class="sheet-header">
-        <img class="actor-portrait" src="{{actor.img}}" data-edit="img" title="{{actor.name}}"/>
-        <label class="header-rank">{{actor.system.rank.name}}</label>
-        <input class="header-name" name="name" type="text" value="{{actor.name}}" placeholder="{{localize 'masacre.general.name'}}"/>
-        <h2 class="flashbacks-title">{{toUpperCase (localize "masacre.character.flashback")}}</h2>
-    </header>
-
-    <main class="main-content">
-        <!-- Columna Izquierda -->
-        <div class="column left-column">
+<main class="sheet-body main-content">
+    <div class="column left-column">
             {{> "systems/masacre/templates/partials/character-info.hbs"}}
-
             {{> "systems/masacre/templates/partials/character-health.hbs"}}
-
             {{> "systems/masacre/templates/partials/character-once-per-planet.hbs"}}
-
             {{> "systems/masacre/templates/partials/character-weapons.hbs"}}
-
             {{> "systems/masacre/templates/partials/character-creatures-killed.hbs"}}
-
             {{> "systems/masacre/templates/partials/character-history.hbs"}}
-
             {{> "systems/masacre/templates/partials/character-resources.hbs"}}
-
             {{> "systems/masacre/templates/partials/character-equipment.hbs"}}
-        </div>
+    </div>
 
-        <!-- Columna Central -->
-        <div class="column center-column">
+    <div class="column center-column">
+        <div class="stats-fijas">
             {{> "systems/masacre/templates/partials/character-stats.hbs"}}
         </div>
+        <div class="lomo" aria-hidden="true"><b>3:16</b></div>
+    </div>
 
-        {{!-- Columna Derecha --}}
-        <div class="column right-column">
-            {{> "systems/masacre/templates/partials/character-qualities.hbs"}}
-
-            {{> "systems/masacre/templates/partials/character-flaws.hbs"}}
-
+    <div class="column right-column">
+        <h2 class="flashbacks-title">{{toUpperCase (localize "masacre.character.flashback")}}</h2>
+        <section class="qualities">
+            <h3 class="section-title section-title-right">{{toUpperCase (localize "masacre.character.qualities")}}</h3>
+            {{> "systems/masacre/templates/partials/flashback-list.hbs" recuerdos=cualidades titulo="masacre.character.flashbackTypeStrength"}}
+        </section>
+        <section class="flaws">
+            <h3 class="section-title section-title-right">{{toUpperCase (localize "masacre.character.flaws")}}</h3>
+            {{> "systems/masacre/templates/partials/flashback-list.hbs" recuerdos=defectos titulo="masacre.character.flashbackTypeWeakness"}}
+        </section>
             {{> "systems/masacre/templates/partials/character-rank-details.hbs"}}
-
             {{> "systems/masacre/templates/partials/character-medals.hbs"}}
-
-            <section class="notes">
-                <h3 class="section-title-right">{{toUpperCase (localize "masacre.character.notes")}}</h3>
-                <div class="editor-container">
-                    {{editor actor.system.notes target="system.notes" button=true owner=owner editable=editable}}
-                </div>
-            </section>
-        </div>
-    </main>
-</form>
-
-{{!-- </body>
-</html> --}}
+        <section class="notes">
+            <h3 class="section-title section-title-right">{{toUpperCase (localize "masacre.character.notes")}}</h3>
+            {{> "systems/masacre/templates/partials/rich-text.hbs" name="system.notes" value=system.notes html=notas}}
+        </section>
+    </div>
+</main>

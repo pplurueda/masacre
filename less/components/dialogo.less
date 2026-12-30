@@ -1,0 +1,42 @@
+//main: ../masacre.less
+
+.masacre.masacre-dialogo {
+  border: 6px solid var(--tinta);
+  border-radius: 0;
+
+  .window-header {
+    height: auto;
+    padding: 8px 14px 10px;
+
+    .window-title { font-size: 28px; line-height: 1.1; white-space: normal; }
+  }
+
+  .window-content { padding: 16px 20px 20px; }
+
+  .dialog-content p { margin: 0; font-size: 19px; font-weight: 600; line-height: 1.35; }
+
+  .form-footer {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 18px;
+
+    button {
+      height: auto;
+      min-height: 0;
+      padding: 12px 16px 13px;
+      border: 0;
+      border-radius: 0;
+      background: var(--hueso);
+      color: var(--tinta);
+      font: 400 20px/1 @titular;
+      clip-path: var(--corte);
+
+      &:hover { background: var(--tinta); color: var(--hueso); }
+      &:focus-visible { outline: 3px solid currentColor; outline-offset: -7px; }
+    }
+
+    button.masacre-peligro { background: var(--carne); }
+    button.masacre-peligro:hover { background: var(--tinta); color: var(--carne); }
+  }
+}

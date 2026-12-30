@@ -1,62 +1,25 @@
+//main: ./masacre.less
 //relativeUrls: true, out: ../masacre.css
-// ==========================================================================
-// Masacre - Main Stylesheet
-// ==========================================================================
-// Foundry VTT v13 game system: "3:16 Masacre en la Galaxia"
-//
-// File Organization:
-// 1. Abstracts - Variables and mixins (no CSS output)
-// 2. Base - Font faces, typography, form resets
-// 3. Components - Reusable UI components
-// 4. Sheets - Actor and item sheet styles
 
-// -----------------------------------------------------------------------------
-// Abstracts (no CSS output)
-// -----------------------------------------------------------------------------
-@import "./abstracts/variables.less";
-@import "./abstracts/mixins.less";
+// 3:16 Masacre en la Galaxia
+// Petróleo: la Flota. Óxido: carne, bajas y muerte. Negro: tinta. Hueso: donde se escribe.
+// Todo selector empieza por .masacre, .masacre-tarjeta o .masacre-aviso para no afectar al resto de Foundry.
 
-// -----------------------------------------------------------------------------
-// Base Styles
-// -----------------------------------------------------------------------------
-@import "./base/fonts.less";
-@import "./base/forms.less";
-@import "./base/typography.less";
+@import "base/fonts";
+@import "base/tema";
+@import "base/reset";
 
-// -----------------------------------------------------------------------------
-// Components
-// -----------------------------------------------------------------------------
-@import "./components/checkboxes.less";
-@import "./components/fields.less";
-@import "./components/stat-box.less";
-@import "./components/weapons.less";
-@import "./components/chat-messages.less";
-@import "./components/dialogs.less";
-@import "./components/equipment.less";
-@import "./components/resources.less";
+@import "components/cabecera";
+@import "components/campos";
+@import "components/calaveras";
+@import "components/listas";
+@import "components/estallido";
+@import "components/editor";
+@import "components/tarjeta";
+@import "components/aviso";
+@import "components/dialogo";
+@import "components/legado";
 
-// -----------------------------------------------------------------------------
-// Sheets - Actor Sheets
-// -----------------------------------------------------------------------------
-@import "./sheets/character.less";
-@import "./sheets/character-old.less";
-@import "./sheets/alien.less";
-
-// -----------------------------------------------------------------------------
-// Sheets - Item Sheets
-// -----------------------------------------------------------------------------
-@import "./sheets/rank.less";
-@import "./sheets/weapon.less";
-@import "./sheets/alienHability.less";
-@import "./sheets/equipment.less";
-@import "./sheets/resource.less";
-@import "./sheets/medal.less";
-
-// -----------------------------------------------------------------------------
-// General Sheet Styles
-// -----------------------------------------------------------------------------
-.masacre.sheet.general {
-  .portrait {
-    height: 150px;
-  }
-}
+@import "sheets/personaje";
+@import "sheets/alien";
+@import "sheets/objeto";

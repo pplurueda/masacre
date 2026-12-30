@@ -44,23 +44,25 @@
         }
     ],
     "socket": false,
-    "gridDistances": 5,
-    "gridUnits": "m",
-    "primaryTokenAttribute": "puntosVida",
-    "initiative": "@Destreza",
+    "grid": {
+        "distance": 5,
+        "units": "m"
+    },
+    "primaryTokenAttribute": "hp",
+    "initiative": "1d10",
     "documentTypes": {
         "Actor": {
-            "character": {},
-            "alien": {}
+            "character": { "htmlFields": ["notes"] },
+            "alien": { "htmlFields": ["description", "notes", "abilities"] }
         },
         "Item": {
-            "weapon": {},
-            "rank": {},
+            "weapon": { "htmlFields": ["description"] },
+            "rank": { "htmlFields": ["description", "quote", "responsibility"] },
             "flashback": {},
-            "alienHability": {},
-            "equipment": {},
-            "resource": {},
-            "medal": {}
+            "alienHability": { "htmlFields": ["description"] },
+            "equipment": { "htmlFields": ["description"] },
+            "resource": { "htmlFields": ["description"] },
+            "medal": { "htmlFields": ["description"] }
         }
     }
 }

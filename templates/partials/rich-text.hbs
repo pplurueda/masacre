@@ -1,0 +1,5 @@
+{{#if @root.editable}}
+<prose-mirror class="caja editor-texto {{clase}}" name="{{name}}" value="{{value}}" data-document-uuid="{{@root.document.uuid}}" toggled>{{{html}}}</prose-mirror>
+{{else}}
+<div class="caja editor-texto {{clase}}">{{{html}}}</div>
+{{/if}}

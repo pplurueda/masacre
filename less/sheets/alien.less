@@ -1,255 +1,39 @@
-// ==========================================================================
-// Alien Sheet Styles
-// ==========================================================================
+//main: ../masacre.less
 
-.masacre.sheet.alienSheet {
-  min-width: @sheet-width-sm;
-  min-height: @sheet-height-sm;
+.masacre.alienSheet {
+  .main-content { grid-template-columns: 250px minmax(0, 1fr); min-height: 100%; }
 
-  .sheet-header {
-    .flex-between();
-    margin-bottom: @spacing-lg + @spacing-xxs;
+  .left-column {
+    gap: 12px;
+    margin: -40px 0 -34px;
+    padding: 34px 18px 20px;
+    background: var(--tinta);
+    :focus-visible { outline-color: var(--hueso); }
   }
 
-  .actor-portrait {
-    width: @stat-box-size-md;
-    height: @stat-box-size-md;
-    border: @border-width-xl solid @color-black;
-    object-fit: cover;
-    cursor: pointer;
-  }
-
-  .header-type {
-    flex: none;
-    height: @stat-box-size-md;
-    line-height: @stat-box-size-md;
-    text-align: left;
-    .heading-chalk(@font-size-6xl);
-    font-variant: small-caps;
-    letter-spacing: @letter-spacing-base;
-    color: @color-heading;
-    margin-right: @spacing-sm;
-  }
-
-  .header-name {
-    flex: 1;
-    height: @stat-box-size-md;
-    text-align: left;
-    .heading-chalk(@font-size-6xl);
-    font-variant: small-caps;
-    letter-spacing: @letter-spacing-base;
-    color: @color-heading;
-    border: none;
-    background: transparent;
-    padding: 0;
-    margin: 0;
-    outline: none;
-
-    &:focus {
-      border-bottom: @border-width-sm solid @color-border;
-    }
-  }
-
-  .main-content {
+  .hazard-battle {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 30px;
-    padding: 0 15px 15px;
-  }
+    grid-template-columns: 74px 74px;
+    justify-content: center;
+    gap: 6px 8px;
+    color: var(--hueso);
+    text-align: center;
+    font-weight: 600;
 
-  .left-column,
-  .right-column {
-    .flex-column();
-  }
+    h4 { grid-column: 1 / -1; font: 400 21px/1 @titular; }
 
-  .stats-section {
-    display: flex;
-    justify-content: flex-start;
-    margin-bottom: @spacing-lg + @spacing-xxs;
-
-    .stat-box {
-      align-items: center;
-
-      .stat-abbr {
-        color: @color-black;
-      }
-
-      .stat-square {
-        border-color: @color-black;
-        background: transparent;
-      }
+    input {
+      display: block;
+      width: 74px;
+      height: 52px;
+      background: var(--hueso);
+      color: var(--tinta);
+      text-align: center;
+      font: 400 32px @titular;
     }
   }
+}
 
-  // HP Section
-  .hp-section {
-    margin-bottom: @spacing-lg + @spacing-xxs;
-
-    .hp-display {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: @spacing-sm;
-      padding: @spacing-sm;
-      background: @color-paper-dark;
-      border: @border-width-sm solid @color-border;
-      border-radius: 4px;
-
-      .hp-field {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: @spacing-xxs;
-
-        label {
-          font-family: @font-family-sans;
-          font-size: @font-size-xs;
-          font-weight: @font-weight-bold;
-          text-transform: uppercase;
-          color: @color-muted;
-        }
-
-        input {
-          width: 50px;
-          text-align: center;
-          font-size: @font-size-xl;
-          border: @border-width-sm solid @color-border;
-          background: @color-white;
-          padding: @spacing-xs;
-        }
-      }
-
-      .hp-separator {
-        font-size: @font-size-2xl;
-        font-weight: @font-weight-bold;
-        color: @color-muted;
-      }
-    }
-  }
-
-  .hazard-sheets-section {
-    margin-bottom: @spacing-lg + @spacing-xxs;
-
-    .hazard-battle {
-      margin-top: @spacing-md;
-      padding: @spacing-sm;
-      background: @color-paper-dark;
-      border-left: 3px solid @color-black;
-
-      .subsection-title {
-        .heading-chalk(1.2em);
-        color: @color-heading;
-        margin: 0 0 @spacing-sm 0;
-      }
-
-      .hazard-battle-fields {
-        display: flex;
-        gap: @spacing-md;
-
-        .battle-field {
-          flex: 1;
-
-          label {
-            display: block;
-            font-family: @font-family-sans;
-            font-size: @font-size-sm;
-            font-weight: @font-weight-bold;
-            text-transform: uppercase;
-            color: @color-muted;
-            margin-bottom: @spacing-xs;
-          }
-
-          input {
-            width: 100%;
-            font-size: @font-size-xl;
-            text-align: center;
-            border: @border-width-sm solid @color-border;
-            background: @color-white;
-            padding: @spacing-xs;
-          }
-        }
-      }
-    }
-  }
-
-  .section-title {
-    .section-title-bordered();
-  }
-
-  .description-section,
-  .abilities-section {
-    margin-bottom: 15px;
-    font-size: @font-size-xl;
-
-    .alien-habilities-list {
-      .flex-column();
-      gap: 2px;
-    }
-
-    .alien-hability-item {
-      list-style: none;
-    }
-
-    .alien-hability-row {
-      display: flex;
-      align-items: center;
-      gap: @spacing-xs;
-      padding: 2px 0;
-      border-bottom: @border-width-sm solid @color-border-light;
-      font-size: 0.85em;
-    }
-
-    .alien-hability-name {
-      flex: 2;
-      .truncate();
-    }
-
-    .alien-hability-name-toggle {
-      cursor: pointer;
-      transition: color 0.2s ease;
-
-      &:hover {
-        color: @color-accent;
-      }
-    }
-
-    .alien-hability-description {
-      padding: @spacing-sm @spacing-md;
-      background: @color-paper-dark;
-      border-left: 3px solid @color-accent;
-      margin: @spacing-xs 0;
-      font-size: 0.75em;
-      line-height: 1.4;
-
-      p {
-        margin: 0;
-        color: @color-ink;
-      }
-    }
-
-    .alien-hability-controls {
-      flex: 0 0 60px;
-      .item-controls();
-    }
-
-    .editor-container {
-      .editor-container();
-      width: 100%;
-      padding: @spacing-sm;
-
-      // Foundry v13 editor structure
-      .editor {
-        display: flex;
-        flex-direction: column;
-        width: 100%;
-      }
-
-      .editor-content,
-      .ProseMirror {
-        min-height: 60px;
-        width: 100%;
-        flex: 1;
-      }
-    }
-  }
+@container (max-width: 700px) {
+  .masacre.alienSheet .main-content { grid-template-columns: 200px minmax(0, 1fr); }
 }

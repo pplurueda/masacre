@@ -1,0 +1,129 @@
+//main: ../masacre.less
+
+.masacre.application {
+  color-scheme: light;
+  --color-text-primary: var(--tinta);
+  --color-text-secondary: var(--tinta);
+  --color-form-label: var(--tinta);
+  --color-form-hint: var(--tinta);
+  --input-text-color: var(--tinta);
+  --input-placeholder-color: #4b4f4b;
+
+  .window-header {
+    background: var(--tinta);
+    color: var(--fondo);
+    border-bottom: 0;
+    text-shadow: none;
+
+    .window-title { font: 400 17px/1.2 @titular; color: inherit; }
+    button { color: inherit; }
+    button:hover { color: var(--hueso); }
+  }
+
+  .window-content {
+    .trama();
+    font: 500 15px/1.35 @texto;
+    color: var(--tinta);
+    text-shadow: none;
+    scrollbar-color: var(--tinta) transparent;
+  }
+}
+
+.masacre.sheet .window-content {
+  padding: 0;
+  gap: 0;
+  overflow: hidden;
+  container-type: inline-size;
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  input::-webkit-inner-spin-button,
+  input::-webkit-outer-spin-button { appearance: none; margin: 0; }
+
+  :focus-visible { outline: 3px solid var(--realce); outline-offset: 2px; }
+  .left-column, .right-column, .item-content {
+    :focus-visible { outline-color: var(--tinta); }
+  }
+}
+
+// Reinicio sin especificidad: cualquier regla de componente gana a estas,
+// y las capas (@layer) de Foundry quedan siempre por debajo.
+:where(.masacre.sheet .window-content) {
+  :where(h1, h2, h3, h4, p, ul, li) {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    list-style: none;
+    font: inherit;
+    color: inherit;
+    text-shadow: none;
+  }
+
+  :where(img) { border: 0; border-radius: 0; }
+
+  :where(label) { font: inherit; color: inherit; flex: initial; line-height: inherit; }
+
+  :where(input) {
+    height: auto;
+    width: auto;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    outline: 0;
+    background: none;
+    box-shadow: none;
+    font: inherit;
+    color: inherit;
+    appearance: none;
+  }
+
+  // Las flechas del navegador recortan las cifras grandes.
+  :where(input[type="number"]) { appearance: textfield; }
+
+  :where(.sheet-body button) {
+    width: auto;
+    height: auto;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    text-shadow: none;
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  :where(button:disabled, input:disabled) { cursor: default; opacity: 1; color: inherit; }
+}
+
+.masacre .sheet-body {
+  flex: 1;
+  min-height: 0;
+  // El cuerpo pasa por debajo del borde irregular de la cabecera.
+  margin-top: -20px;
+  overflow: hidden auto;
+}
+
+.masacre .section-title {
+  font: 400 23px/1 @titular;
+  background: var(--tinta);
+  color: var(--fondo);
+  padding: 8px 14px 9px;
+  margin-bottom: 9px;
+  clip-path: var(--placa);
+}
+
+.masacre .section-title-right { text-align: right; }
+
+.masacre .caja,
+.masacre-tarjeta .caja {
+  background: var(--hueso);
+  color: var(--tinta);
+  border: @borde;
+  padding: 9px 12px;
+}

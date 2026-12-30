@@ -1,0 +1,47 @@
+//main: ../masacre.less
+
+.masacre .editor-texto {
+  position: relative;
+  display: block;
+  height: auto;
+  min-height: 120px;
+  font-size: 17px;
+
+  &.inactive .editor-content { position: static; padding: 0; overflow: visible; }
+
+  p + p { margin-top: 6px; }
+  :is(ul, ol) { margin: 6px 0; padding-left: 20px; }
+  :is(ul, ol) > li { list-style: revert; }
+  a { color: inherit; text-decoration: underline; }
+
+  > button.toggle {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    width: 32px;
+    height: 32px;
+    display: grid;
+    place-items: center;
+    border: 0;
+    border-radius: 0;
+    background: var(--tinta);
+    color: var(--fondo);
+    opacity: 0;
+  }
+
+  &:hover > button.toggle, > button.toggle:focus-visible { opacity: 1; }
+}
+
+.masacre prose-mirror.editor-texto.active {
+  min-height: 240px;
+  padding: 0;
+
+  .editor-menu { background: var(--tinta); color: var(--hueso); border: 0; }
+  .editor-menu button { color: var(--hueso); background: none; border: 0; }
+  .editor-content { min-height: 160px; padding: 9px 12px; color: var(--tinta); }
+}
+
+.masacre .cita {
+  font: 400 25px/1.12 @brocha;
+  em { font-style: normal; }
+}

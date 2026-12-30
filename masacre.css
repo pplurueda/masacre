@@ -1,2330 +1,1299 @@
 @font-face {
-  font-family: 'Caslon Antique';
-  src: url('assets/fonts/CaslonAntique.ttf') format('truetype');
-  font-weight: normal;
-  font-style: normal;
+  font-family: 'Protest Strike';
+  src: url('assets/fonts/protest-strike-latin-400-normal.woff2') format('woff2');
+  font-weight: 400;
   font-display: swap;
 }
 @font-face {
-  font-family: 'Caslon Antique';
-  src: url('assets/fonts/CaslonAntique-Bold.ttf') format('truetype');
-  font-weight: bold;
-  font-style: normal;
+  font-family: 'Protest Revolution';
+  src: url('assets/fonts/protest-revolution-latin-400-normal.woff2') format('woff2');
+  font-weight: 400;
   font-display: swap;
 }
-.masacre.sheet form {
-  font-family: Arial, serif;
-  font-size: 13px;
-  color: #212121;
-  background-color: rgba(226, 226, 226, 0.81);
+@font-face {
+  font-family: 'Barlow Semi Condensed';
+  src: url('assets/fonts/barlow-semi-condensed-latin-500-normal.woff2') format('woff2');
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Barlow Semi Condensed';
+  src: url('assets/fonts/barlow-semi-condensed-latin-600-normal.woff2') format('woff2');
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Barlow Semi Condensed';
+  src: url('assets/fonts/barlow-semi-condensed-latin-700-normal.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+.masacre,
+.masacre-tarjeta,
+.masacre-aviso {
+  --flota: #6A9893;
+  --carne: #C9694A;
+  --tinta: #000;
+  --hueso: #E2E6E2;
+  --hueso-sombra: #b9bab0;
+  --fondo: var(--flota);
+  --realce: var(--carne);
+  --calavera: url('assets/img/Casualties.png');
+  --estallido: polygon(94.2% 50%, 87.3% 55.4%, 92.3% 62.4%, 81.5% 64.4%, 91.1% 76.4%, 78% 74.3%, 79.7% 84.3%, 69.2% 79.8%, 68.3% 90.1%, 60% 84.2%, 56.7% 96.4%, 50% 87.7%, 43.2% 97.3%, 40.4% 82.8%, 29.6% 94.7%, 31.8% 78.4%, 19.9% 84.7%, 21.6% 74.6%, 10.3% 75.5%, 16.9% 65.1%, 4% 63.5%, 15% 55%, 3.4% 50%, 14.1% 44.8%, 7.5% 37.5%, 19.3% 36%, 10.1% 24.3%, 23.6% 27.1%, 19.9% 15.2%, 30.7% 20%, 29.5% 5%, 40.1% 16.2%, 43.2% 2.7%, 50% 13.7%, 57% 1.1%, 60.4% 14.5%, 69.4% 7.5%, 68.7% 21%, 80.9% 14.3%, 76.6% 26.9%, 91.5% 23.4%, 81.7% 35.5%, 97.2% 36.1%, 85.7% 44.9%);
+  --placa: polygon(0 6%, 31% 0, 64% 5%, 100% 0, 99% 92%, 70% 100%, 38% 94%, 1% 100%);
+  --corte: polygon(0 0, 100% 2%, 99.4% 100%, 0.5% 98.5%);
+}
+.masacre.alienSheet,
+.masacre.alienHabilitySheet,
+.masacre-tarjeta--bajas,
+.masacre-tarjeta--alien {
+  --fondo: var(--carne);
+  --realce: var(--flota);
+}
+.masacre.application {
+  color-scheme: light;
+  --color-text-primary: var(--tinta);
+  --color-text-secondary: var(--tinta);
+  --color-form-label: var(--tinta);
+  --color-form-hint: var(--tinta);
+  --input-text-color: var(--tinta);
+  --input-placeholder-color: #4b4f4b;
+}
+.masacre.application .window-header {
+  background: var(--tinta);
+  color: var(--fondo);
+  border-bottom: 0;
+  text-shadow: none;
+}
+.masacre.application .window-header .window-title {
+  font: 400 17px/1.2 'Protest Strike', 'Barlow Semi Condensed', sans-serif;
+  color: inherit;
+}
+.masacre.application .window-header button {
+  color: inherit;
+}
+.masacre.application .window-header button:hover {
+  color: var(--hueso);
+}
+.masacre.application .window-content {
+  background-color: var(--fondo);
+  background-image: radial-gradient(rgba(0, 0, 0, 0.11) 1.6px, transparent 1.9px);
+  background-size: 9px 9px;
+  font: 500 15px/1.35 'Barlow Semi Condensed', sans-serif;
+  color: var(--tinta);
+  text-shadow: none;
+  scrollbar-color: var(--tinta) transparent;
+}
+.masacre.sheet .window-content {
+  padding: 0;
+  gap: 0;
+  overflow: hidden;
+  container-type: inline-size;
+}
+.masacre.sheet .window-content *,
+.masacre.sheet .window-content *::before,
+.masacre.sheet .window-content *::after {
+  box-sizing: border-box;
+}
+.masacre.sheet .window-content input::-webkit-inner-spin-button,
+.masacre.sheet .window-content input::-webkit-outer-spin-button {
+  appearance: none;
   margin: 0;
-  padding: 28px;
 }
-.masacre input[type="text"],
-.masacre input[type="number"] {
-  background: transparent;
-  border: none;
-  border-bottom: 1.5px solid #888888;
+.masacre.sheet .window-content :focus-visible {
+  outline: 3px solid var(--realce);
+  outline-offset: 2px;
 }
-.masacre input[type="text"]:focus,
-.masacre input[type="number"]:focus {
-  outline: none;
-  border-bottom-color: #000000;
+.masacre.sheet .window-content .left-column :focus-visible,
+.masacre.sheet .window-content .right-column :focus-visible,
+.masacre.sheet .window-content .item-content :focus-visible {
+  outline-color: var(--tinta);
 }
-.masacre h1 {
-  font-family: 'Caslon Antique', 'Times New Roman', serif;
-  font-size: 3rem;
-  font-weight: 400;
-  letter-spacing: 0.05em;
+:where(.masacre.sheet .window-content) :where(h1, h2, h3, h4, p, ul, li) {
   margin: 0;
-  letter-spacing: 0.1em;
-  color: #3a3a3a;
+  padding: 0;
+  border: 0;
+  list-style: none;
+  font: inherit;
+  color: inherit;
+  text-shadow: none;
 }
-.masacre h2 {
-  font-family: 'Caslon Antique', 'Times New Roman', serif;
-  font-size: 1.8em;
-  font-weight: 400;
-  letter-spacing: 0.05em;
-  margin: 0;
-  margin-bottom: 10px;
+:where(.masacre.sheet .window-content) :where(img) {
+  border: 0;
+  border-radius: 0;
 }
-.masacre h3 {
-  font-family: 'Caslon Antique', 'Times New Roman', serif;
-  font-size: 1.4em;
-  font-weight: 400;
-  letter-spacing: 0.05em;
-  margin: 0;
-  margin-bottom: 8px;
+:where(.masacre.sheet .window-content) :where(label) {
+  font: inherit;
+  color: inherit;
+  flex: initial;
+  line-height: inherit;
 }
-.masacre h4 {
-  font-family: 'Caslon Antique', 'Times New Roman', serif;
-  font-size: 1.2em;
-  font-weight: 400;
-  letter-spacing: 0.05em;
+:where(.masacre.sheet .window-content) :where(input) {
+  height: auto;
+  width: auto;
+  min-width: 0;
   margin: 0;
-  margin-bottom: 6px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  outline: 0;
+  background: none;
+  box-shadow: none;
+  font: inherit;
+  color: inherit;
+  appearance: none;
+}
+:where(.masacre.sheet .window-content) :where(input[type="number"]) {
+  appearance: textfield;
+}
+:where(.masacre.sheet .window-content) :where(.sheet-body button) {
+  width: auto;
+  height: auto;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  text-shadow: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+:where(.masacre.sheet .window-content) :where(button:disabled, input:disabled) {
+  cursor: default;
+  opacity: 1;
+  color: inherit;
+}
+.masacre .sheet-body {
+  flex: 1;
+  min-height: 0;
+  margin-top: -20px;
+  overflow: hidden auto;
 }
 .masacre .section-title {
-  font-family: 'Caslon Antique', 'Times New Roman', serif;
-  font-size: 1.5rem;
-  font-weight: 400;
-  letter-spacing: 0.05em;
-  margin: 0;
-  padding-bottom: 2px;
-  margin-top: 0;
-  margin-bottom: 10px;
-  text-align: left;
-  border-bottom: 1px solid #000000;
-}
-.masacre .section-title-centered {
-  font-family: 'Caslon Antique', 'Times New Roman', serif;
-  font-size: 1.5rem;
-  font-weight: 400;
-  letter-spacing: 0.05em;
-  margin: 0;
-  padding-bottom: 2px;
-  margin-top: 0;
-  margin-bottom: 10px;
-  text-align: center;
-  border-bottom: none;
+  font: 400 23px/1 'Protest Strike', 'Barlow Semi Condensed', sans-serif;
+  background: var(--tinta);
+  color: var(--fondo);
+  padding: 8px 14px 9px;
+  margin-bottom: 9px;
+  clip-path: var(--placa);
 }
 .masacre .section-title-right {
-  font-family: 'Caslon Antique', 'Times New Roman', serif;
-  font-size: 1.5rem;
-  font-weight: 400;
-  letter-spacing: 0.05em;
-  margin: 0;
-  padding-bottom: 2px;
-  margin-top: 0;
-  margin-bottom: 10px;
   text-align: right;
-  border-bottom: 1px solid #000000;
 }
-.masacre input[type="checkbox"] {
-  appearance: none;
-  -webkit-appearance: none;
-  width: 12px;
-  height: 12px;
-  border: 1.5px solid #000000;
+.masacre .caja,
+.masacre-tarjeta .caja {
+  background: var(--hueso);
+  color: var(--tinta);
+  border: 3px solid var(--tinta);
+  padding: 9px 12px;
+}
+.masacre .sheet-header {
+  --ancho: 330px;
+  --encuadre: 50% 30%;
   position: relative;
-  cursor: pointer;
-  top: 2px;
-  margin-right: 6px;
-}
-.masacre input[type="checkbox"]:checked::before {
-  content: '\2714';
-  position: absolute;
-  font-size: 14px;
-  top: -4px;
-  left: 0;
-}
-.masacre input[type="checkbox"]:checked.checked-tick::before {
-  content: '\2714';
-}
-.masacre input[type="checkbox"]:checked.checked-cross::before {
-  content: '\2716';
-}
-.masacre .skull-toggle {
-  display: inline-flex;
-  align-items: center;
-  cursor: pointer;
-}
-.masacre .skull-toggle input[type="checkbox"] {
-  display: none;
-}
-.masacre .skull-toggle .skull-off {
-  color: #7a6f62;
-}
-.masacre .skull-toggle .skull-on {
-  display: none;
-  color: #000000;
-}
-.masacre .skull-toggle input:checked ~ .skull-off {
-  display: none;
-}
-.masacre .skull-toggle input:checked ~ .skull-on {
-  display: inline;
-}
-.masacre .skull-toggle-lg .skull-off,
-.masacre .skull-toggle-lg .skull-on {
-  font-size: 20px;
-}
-.masacre .item-box {
-  appearance: none;
-  -webkit-appearance: none;
-  width: 30px;
-  height: 30px;
-  border: 1.5px solid #000000;
-  position: relative;
-  cursor: pointer;
-  border-width: 2px;
-  margin: 5px auto;
-  display: block;
-}
-.masacre .item-box:checked::before {
-  content: '\2716';
-  position: absolute;
-  font-size: 24px;
-  top: 2px;
-  left: 4px;
-}
-.masacre .tri-state-toggle {
-  display: inline-block;
-  width: 14px;
-  height: 14px;
-  border: 1.5px solid #000000;
-  position: relative;
-  cursor: pointer;
-  flex-shrink: 0;
-  margin-right: 6px;
-  vertical-align: middle;
-}
-.masacre .tri-state-toggle[data-state="0"]::before,
-.masacre .tri-state-toggle[data-state="0"]::after {
-  content: none;
-}
-.masacre .tri-state-toggle[data-state="1"]::before {
-  content: '';
-  position: absolute;
-  width: 16px;
-  height: 1.5px;
-  background: #000000;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%) rotate(45deg);
-}
-.masacre .tri-state-toggle[data-state="2"]::before,
-.masacre .tri-state-toggle[data-state="2"]::after {
-  content: '';
-  position: absolute;
-  width: 16px;
-  height: 1.5px;
-  background: #000000;
-  top: 50%;
-  left: 50%;
-}
-.masacre .tri-state-toggle[data-state="2"]::before {
-  transform: translate(-50%, -50%) rotate(45deg);
-}
-.masacre .tri-state-toggle[data-state="2"]::after {
-  transform: translate(-50%, -50%) rotate(-45deg);
-}
-.masacre .tri-state-toggle:hover {
-  border-color: #7a6f62;
-}
-.masacre .flashback-list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-.masacre .flashback-item {
+  z-index: 2;
+  flex: none;
   display: flex;
   align-items: center;
-  margin-bottom: 4px;
+  gap: 20px;
+  min-height: 156px;
+  padding: 18px calc(var(--ancho) + 24px) 26px 28px;
+  background: var(--tinta);
+  color: var(--hueso);
+  clip-path: polygon(0 0, 100% 0, 100% 88%, 83% 96%, 61% 89%, 40% 100%, 18% 91%, 0 98%);
 }
-.masacre .flashback-item input[type="text"] {
+.masacre .sheet-header .portrait {
+  flex: none;
+  width: 112px;
+  height: 112px;
+  object-fit: cover;
+  background: var(--hueso);
+  clip-path: polygon(3% 5%, 97% 0, 100% 94%, 6% 100%);
+  cursor: pointer;
+}
+.masacre .sheet-header .header-art {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: var(--ancho);
+  height: 156px;
+  object-fit: cover;
+  object-position: var(--encuadre);
+  clip-path: polygon(9% 0, 100% 0, 100% 100%, 2% 100%, 10% 71%, 0 44%, 7% 23%);
+  pointer-events: none;
+}
+.masacre .sheet-header .header-text {
+  position: relative;
+  z-index: 1;
   flex: 1;
-  border: none;
-  border-bottom: 1px solid #000000;
-  background: transparent;
-  padding: 2px 4px;
-  font-size: inherit;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
 }
-.masacre .flashback-item input[type="text"]:disabled {
-  opacity: 0.7;
-  cursor: not-allowed;
+.masacre .sheet-header .header-rank {
+  font: 400 21px/1.15 'Protest Strike', 'Barlow Semi Condensed', sans-serif;
+  background: var(--flota);
+  color: var(--tinta);
+  padding: 3px 12px 4px;
+  transform: rotate(-1.5deg);
 }
-.masacre .flashback-fixed-text {
-  flex: 1;
-  padding: 2px 4px;
-  font-size: 1.25rem;
+.masacre .sheet-header .header-name {
+  width: 100%;
+  height: 74px;
+  font: 400 40px/1.05 'Protest Revolution', 'Protest Strike', cursive;
+  color: var(--hueso);
+}
+.masacre .sheet-header--personaje .header-name,
+.masacre .sheet-header--alien .header-name {
+  font-size: 56px;
+}
+.masacre .sheet-header--alien {
+  --ancho: 300px;
+  --encuadre: 50% 45%;
+}
+.masacre .sheet-header--habilidad {
+  --ancho: 290px;
+  --encuadre: 50% 75%;
+}
+.masacre .sheet-header--equipo {
+  --ancho: 290px;
+  --encuadre: 50% 50%;
+}
+.masacre .sheet-header--arma {
+  --ancho: 140px;
+}
+.masacre .sheet-header--recurso {
+  --ancho: 200px;
+}
+.masacre .sheet-header--medalla {
+  --ancho: 130px;
+}
+.masacre .sheet-header--rango {
+  --ancho: 100px;
+}
+.masacre :is(.sheet-header--arma, .sheet-header--recurso, .sheet-header--medalla, .sheet-header--rango) .header-art {
+  top: 8px;
+  right: 26px;
+  height: 132px;
+  object-fit: contain;
+  clip-path: none;
+}
+@container (max-width: 700px) {
+  .masacre .sheet-header--personaje,
+  .masacre .sheet-header--alien,
+  .masacre .sheet-header--habilidad,
+  .masacre .sheet-header--equipo {
+    --ancho: 200px;
+  }
 }
 .masacre .field {
   display: flex;
-  align-items: baseline;
-  margin-bottom: 8px;
-}
-.masacre .field label {
-  margin-right: 5px;
-  white-space: nowrap;
-  font-size: 1.25rem;
-}
-.masacre .field input[type="text"],
-.masacre .field input[type="number"] {
-  width: 100%;
-  font-size: 1.25rem;
-}
-.masacre .field li {
-  display: grid;
-  grid-template-columns: auto 36px max-content;
-  padding-left: 10px;
-  padding-top: 2px;
-  height: 30px;
-}
-.masacre .check-field {
-  display: flex;
   align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 16px;
+  font-weight: 600;
 }
-.masacre .check-field label {
-  display: flex;
-  align-items: center;
+.masacre .field + .field {
+  margin-top: 6px;
 }
-.masacre .check-field.reverse {
-  justify-content: flex-start;
-  width: 140px;
-  margin: 5px 0 5px auto;
+.masacre .field input {
+  flex: none;
+  width: 84px;
+  height: 34px;
+  background: var(--hueso);
+  border: 3px solid var(--tinta);
+  text-align: center;
+  font: 400 20px/1 'Protest Strike', 'Barlow Semi Condensed', sans-serif;
+}
+.masacre .field input.ancho {
+  width: 190px;
+  padding: 0 8px;
+  text-align: left;
+  font: 600 16px 'Barlow Semi Condensed', sans-serif;
+}
+.masacre .info-level {
+  width: 84px;
+  text-align: center;
+  font: 400 30px/1 'Protest Strike', 'Barlow Semi Condensed', sans-serif;
 }
 .masacre .stat-box {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  text-align: left;
-  margin-bottom: 15px;
-}
-.masacre .stat-box .stat-label {
-  display: flex;
-  flex-direction: column;
-  margin-bottom: 5px;
+  align-items: center;
+  text-align: center;
+  color: var(--hueso);
 }
 .masacre .stat-box .stat-abbr {
-  font-family: 'Helvetica', Arial, sans-serif;
-  font-weight: 700;
-  font-size: 1.5rem;
+  font: 400 38px/1 'Protest Strike', 'Barlow Semi Condensed', sans-serif;
+  background: var(--flota);
+  color: var(--tinta);
+  padding: 6px 20px 8px;
+  clip-path: var(--placa);
+}
+.masacre .stat-box button.stat-abbr:hover:not(:disabled) {
+  background: var(--carne);
+}
+.masacre .stat-box button.stat-abbr:focus-visible {
+  outline: 3px solid var(--tinta);
+  outline-offset: -7px;
+}
+.masacre .stat-box input {
+  width: 100%;
+  height: 118px;
+  text-align: center;
+  font: 400 118px/1 'Protest Strike', 'Barlow Semi Condensed', sans-serif;
+  color: var(--flota);
 }
 .masacre .stat-box .stat-desc {
-  font-family: 'Helvetica', Arial, sans-serif;
-  font-size: 0.6em;
-  font-weight: 700;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.15;
 }
-.masacre .stat-box .stat-square {
-  width: 80px;
-  height: 80px;
-  border: 4px solid #000000;
-  display: flex;
+.masacre .stat-box--peligro .stat-abbr {
+  background: none;
+  color: var(--carne);
+  font-size: 30px;
+  padding: 0;
+  clip-path: none;
+}
+.masacre .stat-box--peligro input {
+  height: 82px;
+  font-size: 80px;
+  color: var(--carne);
+}
+.masacre .stat-value-selector {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) 40px;
   align-items: center;
-  justify-content: center;
+  height: 62px;
+  background: var(--hueso);
+  border: 3px solid var(--tinta);
 }
-.masacre .stat-box .stat-square input[type="number"] {
+.masacre .stat-value-selector input {
   width: 100%;
+  text-align: center;
+  font: 400 31px 'Protest Strike', 'Barlow Semi Condensed', sans-serif;
+}
+.masacre .stat-value-selector button {
   height: 100%;
-  border: none;
-  background: transparent;
-  text-align: center;
-  font-size: 2.5em;
-  font-weight: 700;
-  font-family: 'Helvetica', Arial, sans-serif;
-  padding: 0;
-  margin: 0;
-  -moz-appearance: textfield;
+  display: grid;
+  place-items: center;
+  font-size: 22px;
 }
-.masacre .stat-box .stat-square input[type="number"]::-webkit-inner-spin-button,
-.masacre .stat-box .stat-square input[type="number"]::-webkit-outer-spin-button {
-  -webkit-appearance: none;
-  margin: 0;
+.masacre .stat-value-selector button:hover:not(:disabled) {
+  background: var(--carne);
 }
-.masacre .stat-box .stat-square input[type="number"]:focus {
-  outline: none;
-}
-.masacre .stat-box .stat-main-row {
-  display: flex;
-  align-items: stretch;
-  gap: 6px;
-}
-.masacre .stat-box .stat-actions {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-}
-.masacre .stat-box .stat-actions .stat-action-icon {
-  width: 24px;
-  height: 24px;
-  cursor: pointer;
-  transition: transform 0.2s ease, opacity 0.2s ease;
-  opacity: 0.8;
-}
-.masacre .stat-box .stat-actions .stat-action-icon:hover {
-  transform: scale(1.1);
-  opacity: 1;
-}
-.masacre .stat-box .stat-actions .stat-action-icon:active {
-  transform: scale(0.95);
-}
-.masacre .weapons {
-  font-size: 1.25rem;
-}
-.masacre .weapons .weapon-list {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-.masacre .weapons .weapon-header {
+.masacre .valor-grande {
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-weight: 700;
-  font-size: 0.75em;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  border-bottom: 2px solid #000000;
-  padding-bottom: 4px;
-  margin-bottom: 2px;
-}
-.masacre .weapons .weapon-item {
-  list-style: none;
-}
-.masacre .weapons .weapon-row {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 2px 0;
-  border-bottom: 1px solid #cccccc;
-  font-size: 0.85em;
-}
-.masacre .weapons .weapon-col {
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.masacre .weapons .weapon-col-desc {
-  flex: 2;
-}
-.masacre .weapons .weapon-name-toggle {
-  cursor: pointer;
-  transition: color 0.2s ease;
-}
-.masacre .weapons .weapon-name-toggle:hover {
-  color: #3a4a5a;
-}
-.masacre .weapons .weapon-description {
-  padding: 12px 16px;
-  background: #e2e2e2;
-  border-left: 3px solid #3a4a5a;
-  margin: 8px 0;
-  font-size: 0.75em;
-  line-height: 1.4;
-}
-.masacre .weapons .weapon-description p {
-  margin: 0;
-  color: #1f1b16;
-}
-.masacre .weapons .weapon-col-stat {
-  flex: 1;
-  text-align: center;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-}
-.masacre .weapons .weapon-col-stat .upgrade-icon {
-  height: 16px;
-  width: auto;
-  cursor: pointer;
-  transition: opacity 0.2s;
-}
-.masacre .weapons .weapon-col-stat .upgrade-icon:hover {
-  opacity: 0.7;
-}
-.masacre .weapons .weapon-col-stat .rollable {
-  cursor: pointer;
-}
-.masacre .weapons .weapon-col-controls {
-  flex: 0 0 60px;
-  display: flex;
-  justify-content: flex-end;
-  gap: 4px;
-}
-.masacre .weapons .weapon-col-controls a {
-  cursor: pointer;
-  opacity: 0.6;
-  transition: opacity 0.15s ease;
-}
-.masacre .weapons .weapon-col-controls a:hover {
-  opacity: 1;
-}
-.masacre.roll-casualties-result {
-  font-family: 'Cormorant Garamond', 'Times New Roman', serif;
-  background: #f8f4ed;
-  border: 2px solid #888888;
-  border-radius: 4px;
-  padding: 12px;
-  margin: 8px 0;
-}
-.masacre.roll-casualties-result .roll-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding-bottom: 12px;
-  border-bottom: 1px solid #cccccc;
-  margin-bottom: 12px;
-}
-.masacre.roll-casualties-result .roll-header .actor-portrait,
-.masacre.roll-casualties-result .roll-header .weapon-icon {
-  width: 40px;
-  height: 40px;
-  object-fit: cover;
-  border: 1px solid #888888;
-  border-radius: 4px;
-}
-.masacre.roll-casualties-result .roll-header .roll-title {
-  flex: 1;
-  text-align: center;
-  font-family: 'Cinzel', 'Times New Roman', serif;
-  font-size: 1.15rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  margin: 0;
-  color: #3a3a3a;
-}
-.masacre.roll-casualties-result .roll-details {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin-bottom: 12px;
-}
-.masacre.roll-casualties-result .roll-details .roll-detail-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 4px 8px;
-  background: #e2e2e2;
-  border-radius: 2px;
-}
-.masacre.roll-casualties-result .roll-details .roll-detail-row .detail-label {
-  font-weight: 700;
-  color: #7a6f62;
-  font-size: 0.875rem;
-}
-.masacre.roll-casualties-result .roll-details .roll-detail-row .detail-value {
-  font-weight: 400;
-  color: #1f1b16;
-  font-size: 0.875rem;
-}
-.masacre.roll-casualties-result .roll-result {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 12px;
-  padding: 12px;
-  background: #3a4a5a;
-  border-radius: 4px;
-  border: 2px solid #888888;
-}
-.masacre.roll-casualties-result .roll-result .result-label {
-  font-family: 'Cinzel', 'Times New Roman', serif;
-  font-size: 1.15rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: #ffffff;
-}
-.masacre.roll-casualties-result .roll-result .result-value {
-  font-family: 'Cinzel', 'Times New Roman', serif;
-  font-size: 1.5rem;
-  font-weight: 700;
-  color: #ffffff;
-}
-.masacre.roll-casualties-result .roll-result .add-casualties-btn {
-  height: 32px;
-  width: auto;
-  cursor: pointer;
-  transition: opacity 0.2s, transform 0.1s;
-  border: 1px solid #ffffff;
-  border-radius: 4px;
-  padding: 2px;
-  background: rgba(255, 255, 255, 0.1);
-}
-.masacre.roll-casualties-result .roll-result .add-casualties-btn:hover {
-  opacity: 0.8;
-  transform: scale(1.05);
-}
-.masacre.roll-casualties-result .roll-result .add-casualties-btn:active {
-  transform: scale(0.95);
-}
-.masacre.roll-hability-result {
-  font-family: 'Cormorant Garamond', 'Times New Roman', serif;
-  background: #f8f4ed;
-  border: 2px solid #888888;
-  border-radius: 4px;
-  padding: 12px;
-  margin: 8px 0;
-}
-.masacre.roll-hability-result .roll-header {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  padding-bottom: 12px;
-  border-bottom: 1px solid #cccccc;
-  margin-bottom: 12px;
-}
-.masacre.roll-hability-result .roll-header .actor-portrait {
-  width: 40px;
-  height: 40px;
-  object-fit: cover;
-  border: 1px solid #888888;
-  border-radius: 4px;
-}
-.masacre.roll-hability-result .roll-header .roll-title {
-  text-align: center;
-  font-family: 'Cinzel', 'Times New Roman', serif;
-  font-size: 1.15rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  margin: 0;
-  color: #3a3a3a;
-}
-.masacre.roll-hability-result .roll-details {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin-bottom: 12px;
-}
-.masacre.roll-hability-result .roll-details .roll-detail-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 4px 8px;
-  background: #e2e2e2;
-  border-radius: 2px;
-}
-.masacre.roll-hability-result .roll-details .roll-detail-row .detail-label {
-  font-weight: 700;
-  color: #7a6f62;
-  font-size: 0.875rem;
-}
-.masacre.roll-hability-result .roll-details .roll-detail-row .detail-value {
-  font-weight: 400;
-  color: #1f1b16;
-  font-size: 0.875rem;
-}
-.masacre.roll-hability-result .roll-result {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 12px;
-  padding: 12px;
-  border-radius: 4px;
-  border: 2px solid #888888;
-}
-.masacre.roll-hability-result .roll-result .result-label {
-  font-family: 'Cinzel', 'Times New Roman', serif;
-  font-size: 1.15rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: #ffffff;
-}
-.masacre.roll-hability-result .roll-result .result-value {
-  font-family: 'Cinzel', 'Times New Roman', serif;
-  font-size: 1.5rem;
-  font-weight: 700;
-  color: #ffffff;
-}
-.masacre.roll-hability-result .roll-result.roll-result-success {
-  background: #28a745;
-}
-.masacre.roll-hability-result .roll-result.roll-result-failure {
-  background: #dc3545;
-}
-.masacre.item-info {
-  font-family: 'Cormorant Garamond', 'Times New Roman', serif;
-  background: #f8f4ed;
-  border: 2px solid #888888;
-  border-radius: 4px;
-  padding: 12px;
-  margin: 8px 0;
-}
-.masacre.item-info .item-info-header {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding-bottom: 12px;
-  border-bottom: 1px solid #cccccc;
-  margin-bottom: 12px;
-}
-.masacre.item-info .item-info-header .item-portrait {
-  width: 40px;
-  height: 40px;
-  object-fit: cover;
-  border: 1px solid #888888;
-  border-radius: 4px;
-}
-.masacre.item-info .item-info-header .item-title {
-  font-family: 'Cinzel', 'Times New Roman', serif;
-  font-size: 1.15rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  margin: 0;
-  color: #3a3a3a;
-}
-.masacre.item-info .item-info-details {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-.masacre.item-info .item-info-details .item-info-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 4px 8px;
-  background: #e2e2e2;
-  border-radius: 2px;
-}
-.masacre.item-info .item-info-details .item-info-row .detail-label {
-  font-weight: 700;
-  color: #7a6f62;
-  font-size: 0.875rem;
-}
-.masacre.item-info .item-info-details .item-info-row .detail-value {
-  font-weight: 400;
-  color: #1f1b16;
-  font-size: 0.875rem;
-}
-.masacre.item-info .item-info-details .item-info-description .detail-label {
-  display: block;
-  font-weight: 700;
-  color: #7a6f62;
-  font-size: 0.875rem;
-  margin-bottom: 4px;
-}
-.masacre.item-info .item-info-details .item-info-description .description-content {
-  font-size: 0.875rem;
-  color: #1f1b16;
-}
-.choose-stat-dialog {
-  padding: 16px;
-}
-.choose-stat-dialog h2 {
-  font-family: 'Cinzel', 'Times New Roman', serif;
-  font-size: 1.25rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  text-align: center;
-  margin: 0 0 16px 0;
-  color: #3a3a3a;
-}
-.choose-stat-dialog .stats-selection {
-  display: flex;
   gap: 16px;
-  justify-content: center;
-  align-items: stretch;
 }
-.choose-stat-dialog .stats-selection .stat-box {
-  flex: 1;
+.masacre .valor-grande input {
+  width: 96px;
+  height: 76px;
+  background: var(--hueso);
+  border: 3px solid var(--tinta);
+  text-align: center;
+  font: 400 46px/1 'Protest Strike', 'Barlow Semi Condensed', sans-serif;
+}
+.masacre .valor-grande label {
+  font: 400 28px/1 'Protest Strike', 'Barlow Semi Condensed', sans-serif;
+}
+.masacre .valor-grande small {
+  display: block;
+  font: 600 16px/1.3 'Barlow Semi Condensed', sans-serif;
+}
+.masacre .barra,
+.masacre-tarjeta .barra {
+  display: inline-block;
+  width: 11px;
+  height: 24px;
+  margin-right: 4px;
+  background: currentColor;
+  transform: skewX(-14deg);
+}
+.masacre .window-content .skull-toggle {
+  flex: none;
+  position: relative;
+  display: inline-block;
+  width: 30px;
+  height: 30px;
+  background: var(--hueso);
+  border: 3px solid var(--tinta);
   cursor: pointer;
-  transition: all 0.2s ease;
-  border: 2px solid #888888;
-  border-radius: 4px;
-  padding: 12px;
-  background: #f8f4ed;
 }
-.choose-stat-dialog .stats-selection .stat-box:hover {
-  background: #e2e2e2;
-  border-color: #3a4a5a;
-  transform: translateY(-2px);
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+.masacre .window-content .skull-toggle::after {
+  content: none;
 }
-.choose-stat-dialog .stats-selection .stat-box:active {
-  transform: translateY(0);
+.masacre .window-content .skull-toggle::before {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  background: var(--calavera) center / contain no-repeat;
+  opacity: 0;
 }
-.choose-stat-dialog .stats-selection .stat-box .stat-square input {
-  pointer-events: none;
-  cursor: pointer;
+.masacre .window-content .skull-toggle:checked,
+.masacre .window-content .skull-toggle[aria-pressed="true"] {
+  background: var(--carne);
 }
-.masacre .equipment {
-  font-size: 1.25rem;
-}
-.masacre .equipment .equipment-list {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-.masacre .equipment .equipment-item {
-  list-style: none;
-}
-.masacre .equipment .equipment-row {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 2px 0;
-  border-bottom: 1px solid #cccccc;
-  font-size: 0.85em;
-}
-.masacre .equipment .equipment-col {
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.masacre .equipment .equipment-col-name {
-  flex: 2;
-}
-.masacre .equipment .equipment-name-toggle {
-  cursor: pointer;
-  transition: color 0.2s ease;
-}
-.masacre .equipment .equipment-name-toggle:hover {
-  color: #3a4a5a;
-}
-.masacre .equipment .equipment-description {
-  padding: 12px 16px;
-  background: #e2e2e2;
-  border-left: 3px solid #3a4a5a;
-  margin: 8px 0;
-  font-size: 0.75em;
-  line-height: 1.4;
-}
-.masacre .equipment .equipment-description p {
-  margin: 0;
-  color: #1f1b16;
-}
-.masacre .equipment .equipment-col-controls {
-  flex: 0 0 60px;
-  display: flex;
-  justify-content: flex-end;
-  gap: 4px;
-}
-.masacre .equipment .equipment-col-controls a {
-  cursor: pointer;
-  opacity: 0.6;
-  transition: opacity 0.15s ease;
-}
-.masacre .equipment .equipment-col-controls a:hover {
+.masacre .window-content .skull-toggle:checked::before,
+.masacre .window-content .skull-toggle[aria-pressed="true"]::before {
   opacity: 1;
 }
-.masacre .resources {
-  font-size: 1.25rem;
+.masacre .window-content .skull-toggle:hover:not(:disabled, :checked, [aria-pressed="true"])::before {
+  opacity: 0.25;
 }
-.masacre .resources .resource-list {
+.masacre .window-content .skull-toggle:disabled {
+  cursor: default;
+}
+.masacre .window-content .skull-toggle-lg {
+  width: 46px;
+  height: 46px;
+}
+.masacre .health-statuses {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  background: var(--hueso);
+  border: 3px solid var(--tinta);
+}
+.masacre .health-statuses .health-item {
   display: flex;
   flex-direction: column;
-  gap: 2px;
-}
-.masacre .resources .resource-header {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-weight: 700;
-  font-size: 0.75em;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  border-bottom: 2px solid #000000;
-  padding-bottom: 4px;
-  margin-bottom: 2px;
-}
-.masacre .resources .resource-item {
-  list-style: none;
-}
-.masacre .resources .resource-row {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 2px 0;
-  border-bottom: 1px solid #cccccc;
-  font-size: 0.85em;
-}
-.masacre .resources .resource-col {
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.masacre .resources .resource-col-uses {
-  flex: 0 0 auto;
-  display: flex;
-  align-items: center;
-  gap: 2px;
-}
-.masacre .resources .resource-col-name {
-  flex: 2;
-}
-.masacre .resources .resource-name-toggle {
-  cursor: pointer;
-  transition: color 0.2s ease;
-}
-.masacre .resources .resource-name-toggle:hover {
-  color: #3a4a5a;
-}
-.masacre .resources .resource-description {
-  padding: 12px 16px;
-  background: #e2e2e2;
-  border-left: 3px solid #3a4a5a;
-  margin: 8px 0;
-  font-size: 0.75em;
-  line-height: 1.4;
-}
-.masacre .resources .resource-description p {
-  margin: 0;
-  color: #1f1b16;
-}
-.masacre .resources .resource-col-controls {
-  flex: 0 0 60px;
-  display: flex;
-  justify-content: flex-end;
-  gap: 4px;
-}
-.masacre .resources .resource-col-controls a {
-  cursor: pointer;
-  opacity: 0.6;
-  transition: opacity 0.15s ease;
-}
-.masacre .resources .resource-col-controls a:hover {
-  opacity: 1;
-}
-.masacre.character-sheet {
-  max-width: 950px;
-  margin: auto;
-}
-.masacre .sheet-header {
-  display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 28px;
+  gap: 8px;
+  padding: 10px 6px;
+  text-align: center;
+  font: 400 17px/1.05 'Protest Strike', 'Barlow Semi Condensed', sans-serif;
+  cursor: pointer;
 }
-.masacre .sheet-header .header-rank {
-  flex: none;
-  height: 80px;
-  line-height: 80px;
-  text-align: left;
-  font-family: 'Caslon Antique', 'Times New Roman', serif;
-  font-size: 3rem;
-  font-weight: 400;
-  letter-spacing: 0.05em;
-  margin: 0;
-  font-variant: small-caps;
-  letter-spacing: 0.1em;
-  color: #3a3a3a;
-  margin-right: 12px;
+.masacre .health-statuses .health-item + .health-item {
+  border-left: 3px solid var(--tinta);
 }
-.masacre .sheet-header .header-name {
+.masacre .health-statuses .health-item:has(:checked) {
+  background: var(--carne);
+}
+.masacre .once-per-planet .items {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.masacre .once-per-planet .items .item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 400 17px/1.05 'Protest Strike', 'Barlow Semi Condensed', sans-serif;
+  cursor: pointer;
+}
+.masacre .fila-objeto {
+  background: var(--hueso);
+  border: 3px solid var(--tinta);
+}
+.masacre .fila-objeto + .fila-objeto {
+  border-top-width: 0;
+}
+.masacre .fila {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 6px 10px;
+}
+.masacre .nombre {
   flex: 1;
-  height: 80px;
+  min-width: 0;
+  justify-content: flex-start;
   text-align: left;
-  font-family: 'Caslon Antique', 'Times New Roman', serif;
-  font-size: 3rem;
-  font-weight: 400;
-  letter-spacing: 0.05em;
-  font-variant: small-caps;
-  letter-spacing: 0.1em;
-  color: #3a3a3a;
-  border: none;
-  background: transparent;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+.masacre .nombre:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+.masacre .descripcion {
+  display: none;
+  padding: 0 12px 10px;
+}
+.masacre .abierto > .descripcion {
+  display: block;
+}
+.masacre .descripcion :is(p, ul, ol) + :is(p, ul, ol) {
+  margin-top: 6px;
+}
+.masacre .usos {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 4px;
+  max-width: 60%;
+}
+.masacre .controles {
+  display: flex;
+  justify-content: flex-end;
+  gap: 2px;
+}
+.masacre .controles button {
+  width: 26px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  font-size: 16px;
+}
+.masacre .controles button:hover:not(:disabled) {
+  background: var(--flota);
+}
+.masacre .weapon-header,
+.masacre .weapon-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) repeat(3, 82px) 82px;
+  align-items: center;
+}
+.masacre .weapon-header {
+  padding: 0 13px 5px;
+  font: 400 16px/1 'Protest Strike', 'Barlow Semi Condensed', sans-serif;
+}
+.masacre .weapon-header span:not(:first-child) {
+  text-align: center;
+  padding-left: 20px;
+}
+.masacre .weapon-row {
+  padding: 5px 10px;
+}
+.masacre .dado {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 2px;
+  padding-right: 3px;
+}
+.masacre .rollable,
+.masacre .sin-valor {
+  width: 58px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  font: 400 20px/1 'Protest Strike', 'Barlow Semi Condensed', sans-serif;
+}
+.masacre .rollable {
+  background: var(--tinta);
+  color: var(--flota);
+  clip-path: var(--corte);
+}
+.masacre .rollable:hover:not(:disabled) {
+  background: var(--carne);
+  color: var(--tinta);
+}
+.masacre .rollable:focus-visible {
+  outline: 3px solid var(--hueso);
+  outline-offset: -6px;
+}
+.masacre .sin-valor {
+  color: #595959;
+}
+.masacre .upgrade-icon {
+  width: 20px;
+  height: 36px;
+  background: url('assets/img/Upgrade.png') center / 16px 16px no-repeat;
+}
+.masacre .upgrade-icon:hover:not(:disabled) {
+  background-color: var(--carne);
+}
+.masacre .upgrade-icon:disabled {
+  opacity: 0.25;
+}
+.masacre .estallido,
+.masacre-tarjeta .estallido {
+  display: grid;
+  place-items: center;
+  text-align: center;
+  background: var(--carne);
+  color: var(--tinta);
+  clip-path: var(--estallido);
+}
+.masacre .recuento {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  height: 196px;
+}
+.masacre .recuento .estallido {
+  width: 250px;
+  height: 176px;
+  align-content: center;
+}
+.masacre .recuento .estallido label {
+  font: 400 17px/1 'Protest Strike', 'Barlow Semi Condensed', sans-serif;
+}
+.masacre .recuento .estallido input {
+  width: 140px;
+  text-align: center;
+  font: 400 66px/1 'Protest Strike', 'Barlow Semi Condensed', sans-serif;
+}
+.masacre .recuento .placa-total {
+  position: absolute;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 7px 22px 9px;
+  background: var(--tinta);
+  color: var(--flota);
+  clip-path: var(--placa);
+  transform: rotate(-2deg);
+}
+.masacre .recuento .placa-total label {
+  font: 400 20px/1 'Protest Strike', 'Barlow Semi Condensed', sans-serif;
+}
+.masacre .recuento .placa-total input {
+  width: 96px;
+  font: 400 32px/1 'Protest Strike', 'Barlow Semi Condensed', sans-serif;
+  color: var(--hueso);
+}
+.masacre .editor-texto {
+  position: relative;
+  display: block;
+  height: auto;
+  min-height: 120px;
+  font-size: 17px;
+}
+.masacre .editor-texto.inactive .editor-content {
+  position: static;
   padding: 0;
-  margin: 0;
-  outline: none;
+  overflow: visible;
 }
-.masacre .sheet-header .header-name:focus {
-  border-bottom: 1px solid #c7b9a3;
+.masacre .editor-texto p + p {
+  margin-top: 6px;
 }
-.masacre .sheet-header .flashbacks-title {
-  font-family: 'Caslon Antique', 'Times New Roman', serif;
-  font-size: 2rem;
-  font-weight: 400;
-  letter-spacing: 0.05em;
+.masacre .editor-texto :is(ul, ol) {
+  margin: 6px 0;
+  padding-left: 20px;
+}
+.masacre .editor-texto :is(ul, ol) > li {
+  list-style: revert;
+}
+.masacre .editor-texto a {
+  color: inherit;
+  text-decoration: underline;
+}
+.masacre .editor-texto > button.toggle {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 0;
+  background: var(--tinta);
+  color: var(--fondo);
+  opacity: 0;
+}
+.masacre .editor-texto:hover > button.toggle,
+.masacre .editor-texto > button.toggle:focus-visible {
+  opacity: 1;
+}
+.masacre prose-mirror.editor-texto.active {
+  min-height: 240px;
+  padding: 0;
+}
+.masacre prose-mirror.editor-texto.active .editor-menu {
+  background: var(--tinta);
+  color: var(--hueso);
+  border: 0;
+}
+.masacre prose-mirror.editor-texto.active .editor-menu button {
+  color: var(--hueso);
+  background: none;
+  border: 0;
+}
+.masacre prose-mirror.editor-texto.active .editor-content {
+  min-height: 160px;
+  padding: 9px 12px;
+  color: var(--tinta);
+}
+.masacre .cita {
+  font: 400 25px/1.12 'Protest Revolution', 'Protest Strike', cursive;
+}
+.masacre .cita em {
+  font-style: normal;
+}
+.masacre-tarjeta {
+  background-color: var(--fondo);
+  background-image: radial-gradient(rgba(0, 0, 0, 0.11) 1.6px, transparent 1.9px);
+  background-size: 9px 9px;
+  width: 100%;
+  font: 500 15px/1.35 'Barlow Semi Condensed', sans-serif;
+  color: var(--tinta);
+  text-shadow: none;
+  overflow: hidden;
+}
+.masacre-tarjeta *,
+.masacre-tarjeta *::before,
+.masacre-tarjeta *::after {
+  box-sizing: border-box;
+}
+.masacre-tarjeta p {
   margin: 0;
-  letter-spacing: 0.1em;
+}
+.masacre-tarjeta p + p {
+  margin-top: 6px;
+}
+.masacre-tarjeta .tarjeta-cabecera {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px 13px;
+  background: var(--tinta);
+  color: var(--hueso);
+  clip-path: polygon(0 0, 100% 0, 100% 84%, 62% 95%, 30% 86%, 0 100%);
+}
+.masacre-tarjeta .tarjeta-cabecera img {
+  flex: none;
+  width: 46px;
+  height: 46px;
+  object-fit: cover;
+  border: 0;
+  border-radius: 0;
+  background: var(--fondo);
+}
+.masacre-tarjeta .tarjeta-cabecera h2 {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font: 400 21px/1.05 'Protest Strike', 'Barlow Semi Condensed', sans-serif;
+  color: inherit;
+  text-shadow: none;
+  overflow-wrap: anywhere;
+}
+.masacre-tarjeta .tarjeta-cuerpo {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 4px 12px 12px;
+}
+.masacre-tarjeta .dato {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 16px;
+  font-weight: 600;
+}
+.masacre-tarjeta .dato b {
+  font: 400 19px/1.1 'Protest Strike', 'Barlow Semi Condensed', sans-serif;
   text-align: right;
 }
-.masacre .actor-portrait {
-  width: 80px;
-  height: 80px;
-  border: 4px solid #000000;
-  object-fit: cover;
+.masacre-tarjeta .resultado {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 172px;
+  margin-top: -4px;
+}
+.masacre-tarjeta .estallido {
+  width: 226px;
+  height: 172px;
+  background: var(--tinta);
+  color: var(--fondo);
+}
+.masacre-tarjeta .cifra {
+  font: 400 82px/1 'Protest Strike', 'Barlow Semi Condensed', sans-serif;
+}
+.masacre-tarjeta .cifra--larga {
+  font-size: 62px;
+}
+.masacre-tarjeta .veredicto {
+  position: absolute;
+  bottom: 8px;
+  padding: 3px 14px 5px;
+  background: var(--hueso);
+  color: var(--tinta);
+  font: 400 33px/1 'Protest Revolution', 'Protest Strike', cursive;
+  transform: rotate(-4deg);
+}
+.masacre-tarjeta:has(.veredicto) .cifra {
+  margin-top: -14px;
+}
+.masacre-tarjeta .add-casualties-btn {
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  padding: 12px 16px 13px;
+  border: 0;
+  border-radius: 0;
+  background: var(--tinta);
+  color: var(--hueso);
+  font: 400 20px/1 'Protest Strike', 'Barlow Semi Condensed', sans-serif;
+  text-align: center;
+  clip-path: var(--corte);
   cursor: pointer;
+}
+.masacre-tarjeta .add-casualties-btn:hover:not(:disabled) {
+  background: var(--hueso);
+  color: var(--tinta);
+}
+.masacre-tarjeta .add-casualties-btn:focus-visible {
+  outline: 3px solid var(--hueso);
+  outline-offset: -7px;
+}
+.masacre-tarjeta .add-casualties-btn:disabled {
+  background: none;
+  color: var(--tinta);
+  opacity: 1;
+  cursor: default;
+}
+.masacre-tarjeta--fallo {
+  background: var(--tinta);
+  color: var(--hueso);
+}
+.masacre-tarjeta--fallo .tarjeta-cabecera {
+  background: var(--hueso);
+  color: var(--tinta);
+}
+.masacre-tarjeta--fallo .cifra {
+  color: #8f8f8f;
+}
+@keyframes masacre-golpe {
+  0% {
+    transform: scale(1.7) rotate(-9deg);
+  }
+  60% {
+    transform: scale(0.94) rotate(2deg);
+  }
+  100% {
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .masacre-tarjeta.es-nueva .estallido,
+  .masacre-tarjeta.es-nueva .resultado > .cifra {
+    animation: masacre-golpe 0.32s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+  }
+}
+.masacre-aviso {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 18px;
+  background: var(--flota);
+  color: var(--tinta);
+  clip-path: var(--corte);
+  font: 400 21px/1.1 'Protest Strike', 'Barlow Semi Condensed', sans-serif;
+  text-shadow: none;
+}
+.masacre-aviso b {
+  flex: none;
+  padding: 5px 10px;
+  background: var(--tinta);
+  color: var(--flota);
+  font: 400 32px/1 'Protest Strike', 'Barlow Semi Condensed', sans-serif;
+}
+.masacre-aviso--bajas {
+  background: var(--carne);
+}
+.masacre-aviso--bajas b {
+  color: var(--carne);
+}
+.masacre-aviso--error {
+  background: var(--hueso);
+}
+.masacre-aviso--error b {
+  color: var(--hueso);
+}
+.notification:has(.masacre-aviso) {
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+.notification:has(.masacre-aviso)::before {
+  content: none;
+}
+.masacre.masacre-dialogo {
+  border: 6px solid var(--tinta);
+  border-radius: 0;
+}
+.masacre.masacre-dialogo .window-header {
+  height: auto;
+  padding: 8px 14px 10px;
+}
+.masacre.masacre-dialogo .window-header .window-title {
+  font-size: 28px;
+  line-height: 1.1;
+  white-space: normal;
+}
+.masacre.masacre-dialogo .window-content {
+  padding: 16px 20px 20px;
+}
+.masacre.masacre-dialogo .dialog-content p {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.masacre.masacre-dialogo .form-footer {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 18px;
+}
+.masacre.masacre-dialogo .form-footer button {
+  height: auto;
+  min-height: 0;
+  padding: 12px 16px 13px;
+  border: 0;
+  border-radius: 0;
+  background: var(--hueso);
+  color: var(--tinta);
+  font: 400 20px/1 'Protest Strike', 'Barlow Semi Condensed', sans-serif;
+  clip-path: var(--corte);
+}
+.masacre.masacre-dialogo .form-footer button:hover {
+  background: var(--tinta);
+  color: var(--hueso);
+}
+.masacre.masacre-dialogo .form-footer button:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: -7px;
+}
+.masacre.masacre-dialogo .form-footer button.masacre-peligro {
+  background: var(--carne);
+}
+.masacre.masacre-dialogo .form-footer button.masacre-peligro:hover {
+  background: var(--tinta);
+  color: var(--carne);
+}
+.chat-message .masacre:is(.item-info, .roll-hability-result, .roll-casualties-result) {
+  padding: 10px 12px;
+  background: var(--hueso);
+  color: var(--tinta);
+  border: 3px solid var(--tinta);
+  font: 500 15px/1.35 'Barlow Semi Condensed', sans-serif;
+}
+.chat-message .masacre:is(.item-info, .roll-hability-result, .roll-casualties-result) :is(.roll-header, .item-info-header) {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+.chat-message .masacre:is(.item-info, .roll-hability-result, .roll-casualties-result) :is(.actor-portrait, .item-portrait, .weapon-icon, .add-casualties-btn) {
+  flex: none;
+  width: 42px;
+  height: 42px;
+  object-fit: cover;
+  border: 0;
+}
+.chat-message .masacre:is(.item-info, .roll-hability-result, .roll-casualties-result) h2 {
+  flex: 1;
+  margin: 0;
+  border: 0;
+  font: 400 20px/1.05 'Protest Strike', 'Barlow Semi Condensed', sans-serif;
+  color: inherit;
+}
+.chat-message .masacre:is(.item-info, .roll-hability-result, .roll-casualties-result) :is(.roll-detail-row, .item-info-row, .roll-result) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.chat-message .masacre:is(.item-info, .roll-hability-result, .roll-casualties-result) .result-value {
+  font: 400 34px/1 'Protest Strike', 'Barlow Semi Condensed', sans-serif;
+}
+.chat-message .masacre:is(.item-info, .roll-hability-result, .roll-casualties-result) .add-casualties-btn {
+  object-fit: contain;
+  cursor: pointer;
+}
+.chat-message .masacre:is(.item-info, .roll-hability-result, .roll-casualties-result) .add-casualties-btn.agotado {
+  opacity: 0.3;
+  cursor: default;
 }
 .masacre .main-content {
   display: grid;
-  grid-template-columns: 1.3fr 1fr 1.2fr;
-  gap: 30px;
+  padding: 40px 28px 34px;
+  gap: 26px;
 }
-.masacre section {
-  margin-bottom: 28px;
-}
-.masacre .health-statuses {
-  display: flex;
-  justify-content: space-around;
-  text-align: center;
-  gap: 16px;
-}
-.masacre .health-item {
+.masacre .main-content > .column {
+  min-width: 0;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 8px;
+  gap: 20px;
 }
-.masacre .health-item label {
-  font-family: 'Montserrat', Arial, sans-serif;
-  font-size: 1rem;
-  font-weight: 700;
+.masacre.characterSheet .main-content {
+  grid-template-columns: minmax(0, 1.32fr) 206px minmax(0, 1.1fr);
 }
-.masacre .health-item input[type="checkbox"] {
-  margin: 0;
-}
-.masacre .skull {
-  font-size: 1.4em;
-  vertical-align: middle;
-}
-.masacre .once-per-planet .section-title {
-  text-align: left;
-}
-.masacre .once-per-planet .items {
-  display: flex;
-  justify-content: space-around;
-  text-align: center;
-  gap: 15px;
-}
-.masacre .once-per-planet .item {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-}
-.masacre .once-per-planet .item label {
-  font-family: 'Montserrat', Arial, sans-serif;
-  font-size: 1rem;
-  font-weight: 700;
-}
-.masacre .once-per-planet .item input[type="checkbox"] {
-  margin: 0;
-}
-.masacre .melee .field {
-  position: relative;
-}
-.masacre .melee .field input {
-  width: 50%;
-}
-.masacre .melee .field span {
-  font-size: 0.9em;
-  position: absolute;
-  left: 55%;
-  bottom: 2px;
-}
-.masacre .center-column {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: flex-start;
-}
-.masacre .center-column .stat-box:first-child {
-  margin-top: 0;
-}
-.masacre .center-column .stat-box + .stat-box {
-  margin-top: 10px;
-}
-.masacre .availability {
-  width: 100%;
-}
-.masacre .right-column ul {
-  list-style: none;
-  padding: 0;
-  margin: 0 0 15px 0;
-}
-.masacre .right-column ul li {
-  margin-bottom: 8px;
-  font-size: 1.5em;
-}
-.masacre .right-column ul label {
-  display: flex;
-  align-items: center;
-}
-.masacre .right-column ul input[type="text"] {
-  width: 100%;
-  font-size: 1.25rem;
-}
-.masacre .right-column ul.rank-details__equipment li {
-  font-size: 1em;
-  margin-bottom: 4px;
-}
-.masacre .hate-home {
-  border-top: 1.5px dotted #888888;
-  border-bottom: 1.5px dotted #888888;
-  padding: 5px 0;
-  margin-bottom: 28px;
-  margin-left: -5px;
-}
-.masacre .creatures-killed .field,
-.masacre .character-history .field {
-  display: flex;
+.masacre.characterSheet .center-column {
+  margin: -40px 0 -34px;
+  padding: 0 14px;
+  background: var(--tinta);
   justify-content: space-between;
-  align-items: center;
-  margin-bottom: 8px;
 }
-.masacre .creatures-killed .field input[type="number"],
-.masacre .character-history .field input[type="number"] {
-  width: 60px;
-  text-align: right;
-}
-.masacre .rank-item {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-.masacre .rank-description {
-  font-size: 1.25rem;
-  flex: 1;
-}
-.masacre .rank-details__content {
-  padding: 8px 0;
-}
-.masacre .rank-details__label {
-  font-family: 'Montserrat', Arial, sans-serif;
-  font-size: 0.875rem;
-  font-weight: 700;
-  text-align: right;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: #7a6f62;
-  margin: 12px 0 4px 0;
-}
-.masacre .rank-details__label:first-of-type {
-  margin-top: 0;
-}
-.masacre .rank-details__name {
-  font-size: 1.2em;
-  font-weight: 700;
-  margin: 0 0 8px 0;
-}
-.masacre .rank-details__description,
-.masacre .rank-details__responsibility,
-.masacre .rank-details__resources,
-.masacre .rank-details__equipment {
-  font-size: 1em;
-  margin: 0 0 8px 0;
-}
-.masacre .rank-details__quote {
-  font-size: 1em;
-  font-style: italic;
-  margin: 0 0 8px 0;
-}
-.masacre .notes .editor-container {
-  position: relative;
-  min-height: 100px;
-  border: 1px solid #c7b9a3;
-  border-radius: 4px;
-  background: #ffffff;
-  width: 100%;
-  padding: 12px;
-}
-.masacre .notes .editor-container .editor {
-  min-height: 100px;
-  height: 100%;
-  position: relative;
-}
-.masacre .notes .editor-container .editor-edit {
-  position: absolute;
-  top: 8px;
-  right: 8px;
+.masacre.characterSheet .stats-fijas {
+  position: sticky;
+  top: -40px;
   z-index: 1;
-  opacity: 0;
-  transition: opacity 0.15s ease;
-}
-.masacre .notes .editor-container:hover .editor-edit {
-  opacity: 1;
-}
-.masacre .notes .editor-container .editor-content {
-  min-height: 80px;
-  cursor: text;
-}
-.masacre .notes .editor-container .editor {
   display: flex;
   flex-direction: column;
-  width: 100%;
+  gap: 24px;
+  padding: 46px 0 20px;
+  background: var(--tinta);
 }
-.masacre .notes .editor-container .editor-content,
-.masacre .notes .editor-container .ProseMirror {
-  min-height: 60px;
-  width: 100%;
-  flex: 1;
-}
-.masacre.sheet.characterSheet .sheet {
-  width: 500px;
-  height: 500px;
-}
-.masacre.sheet.alienSheet {
-  min-width: 400px;
-  min-height: 500px;
-}
-.masacre.sheet.alienSheet .sheet-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 28px;
-}
-.masacre.sheet.alienSheet .actor-portrait {
-  width: 80px;
-  height: 80px;
-  border: 4px solid #000000;
-  object-fit: cover;
-  cursor: pointer;
-}
-.masacre.sheet.alienSheet .header-type {
-  flex: none;
-  height: 80px;
-  line-height: 80px;
-  text-align: left;
-  font-family: 'Caslon Antique', 'Times New Roman', serif;
-  font-size: 3rem;
-  font-weight: 400;
-  letter-spacing: 0.05em;
-  margin: 0;
-  font-variant: small-caps;
-  letter-spacing: 0.1em;
-  color: #3a3a3a;
-  margin-right: 12px;
-}
-.masacre.sheet.alienSheet .header-name {
-  flex: 1;
-  height: 80px;
-  text-align: left;
-  font-family: 'Caslon Antique', 'Times New Roman', serif;
-  font-size: 3rem;
-  font-weight: 400;
-  letter-spacing: 0.05em;
-  font-variant: small-caps;
-  letter-spacing: 0.1em;
-  color: #3a3a3a;
-  border: none;
-  background: transparent;
-  padding: 0;
-  margin: 0;
-  outline: none;
-}
-.masacre.sheet.alienSheet .header-name:focus {
-  border-bottom: 1px solid #c7b9a3;
-}
-.masacre.sheet.alienSheet .main-content {
+.masacre.characterSheet .lomo {
+  height: 560px;
+  margin: 0 -14px;
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 30px;
-  padding: 0 15px 15px;
-}
-.masacre.sheet.alienSheet .left-column,
-.masacre.sheet.alienSheet .right-column {
-  display: flex;
-  flex-direction: column;
-}
-.masacre.sheet.alienSheet .stats-section {
-  display: flex;
-  justify-content: flex-start;
-  margin-bottom: 28px;
-}
-.masacre.sheet.alienSheet .stats-section .stat-box {
-  align-items: center;
-}
-.masacre.sheet.alienSheet .stats-section .stat-box .stat-abbr {
-  color: #000000;
-}
-.masacre.sheet.alienSheet .stats-section .stat-box .stat-square {
-  border-color: #000000;
-  background: transparent;
-}
-.masacre.sheet.alienSheet .hp-section {
-  margin-bottom: 28px;
-}
-.masacre.sheet.alienSheet .hp-section .hp-display {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  padding: 12px;
-  background: #e2e2e2;
-  border: 1px solid #c7b9a3;
-  border-radius: 4px;
-}
-.masacre.sheet.alienSheet .hp-section .hp-display .hp-field {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-}
-.masacre.sheet.alienSheet .hp-section .hp-display .hp-field label {
-  font-family: 'Montserrat', Arial, sans-serif;
-  font-size: 0.75rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  color: #7a6f62;
-}
-.masacre.sheet.alienSheet .hp-section .hp-display .hp-field input {
-  width: 50px;
-  text-align: center;
-  font-size: 1.25rem;
-  border: 1px solid #c7b9a3;
-  background: #ffffff;
-  padding: 8px;
-}
-.masacre.sheet.alienSheet .hp-section .hp-display .hp-separator {
-  font-size: 1.5rem;
-  font-weight: 700;
-  color: #7a6f62;
-}
-.masacre.sheet.alienSheet .hazard-sheets-section {
-  margin-bottom: 28px;
-}
-.masacre.sheet.alienSheet .hazard-sheets-section .hazard-battle {
-  margin-top: 16px;
-  padding: 12px;
-  background: #e2e2e2;
-  border-left: 3px solid #000000;
-}
-.masacre.sheet.alienSheet .hazard-sheets-section .hazard-battle .subsection-title {
-  font-family: 'Caslon Antique', 'Times New Roman', serif;
-  font-size: 1.2em;
-  font-weight: 400;
-  letter-spacing: 0.05em;
-  margin: 0;
-  color: #3a3a3a;
-  margin: 0 0 12px 0;
-}
-.masacre.sheet.alienSheet .hazard-sheets-section .hazard-battle .hazard-battle-fields {
-  display: flex;
-  gap: 16px;
-}
-.masacre.sheet.alienSheet .hazard-sheets-section .hazard-battle .hazard-battle-fields .battle-field {
-  flex: 1;
-}
-.masacre.sheet.alienSheet .hazard-sheets-section .hazard-battle .hazard-battle-fields .battle-field label {
-  display: block;
-  font-family: 'Montserrat', Arial, sans-serif;
-  font-size: 0.875rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  color: #7a6f62;
-  margin-bottom: 8px;
-}
-.masacre.sheet.alienSheet .hazard-sheets-section .hazard-battle .hazard-battle-fields .battle-field input {
-  width: 100%;
-  font-size: 1.25rem;
-  text-align: center;
-  border: 1px solid #c7b9a3;
-  background: #ffffff;
-  padding: 8px;
-}
-.masacre.sheet.alienSheet .section-title {
-  font-family: 'Caslon Antique', 'Times New Roman', serif;
-  font-size: 1.5rem;
-  font-weight: 400;
-  letter-spacing: 0.05em;
-  margin: 0;
-  padding-bottom: 2px;
-  margin-top: 0;
-  margin-bottom: 10px;
-  text-align: left;
-  border-bottom: 1px solid #000000;
-}
-.masacre.sheet.alienSheet .description-section,
-.masacre.sheet.alienSheet .abilities-section {
-  margin-bottom: 15px;
-  font-size: 1.25rem;
-}
-.masacre.sheet.alienSheet .description-section .alien-habilities-list,
-.masacre.sheet.alienSheet .abilities-section .alien-habilities-list {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-.masacre.sheet.alienSheet .description-section .alien-hability-item,
-.masacre.sheet.alienSheet .abilities-section .alien-hability-item {
-  list-style: none;
-}
-.masacre.sheet.alienSheet .description-section .alien-hability-row,
-.masacre.sheet.alienSheet .abilities-section .alien-hability-row {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 2px 0;
-  border-bottom: 1px solid #cccccc;
-  font-size: 0.85em;
-}
-.masacre.sheet.alienSheet .description-section .alien-hability-name,
-.masacre.sheet.alienSheet .abilities-section .alien-hability-name {
-  flex: 2;
-  white-space: nowrap;
+  place-items: center;
   overflow: hidden;
-  text-overflow: ellipsis;
 }
-.masacre.sheet.alienSheet .description-section .alien-hability-name-toggle,
-.masacre.sheet.alienSheet .abilities-section .alien-hability-name-toggle {
-  cursor: pointer;
-  transition: color 0.2s ease;
+.masacre.characterSheet .lomo b {
+  font: 400 235px/0.8 'Protest Strike', 'Barlow Semi Condensed', sans-serif;
+  writing-mode: vertical-rl;
+  color: transparent;
+  background: radial-gradient(var(--flota) 2.3px, transparent 2.7px) 0 0 / 8px 8px;
+  background-clip: text;
 }
-.masacre.sheet.alienSheet .description-section .alien-hability-name-toggle:hover,
-.masacre.sheet.alienSheet .abilities-section .alien-hability-name-toggle:hover {
-  color: #3a4a5a;
-}
-.masacre.sheet.alienSheet .description-section .alien-hability-description,
-.masacre.sheet.alienSheet .abilities-section .alien-hability-description {
-  padding: 12px 16px;
-  background: #e2e2e2;
-  border-left: 3px solid #3a4a5a;
-  margin: 8px 0;
-  font-size: 0.75em;
-  line-height: 1.4;
-}
-.masacre.sheet.alienSheet .description-section .alien-hability-description p,
-.masacre.sheet.alienSheet .abilities-section .alien-hability-description p {
-  margin: 0;
-  color: #1f1b16;
-}
-.masacre.sheet.alienSheet .description-section .alien-hability-controls,
-.masacre.sheet.alienSheet .abilities-section .alien-hability-controls {
-  flex: 0 0 60px;
-  display: flex;
-  justify-content: flex-end;
-  gap: 4px;
-}
-.masacre.sheet.alienSheet .description-section .alien-hability-controls a,
-.masacre.sheet.alienSheet .abilities-section .alien-hability-controls a {
-  cursor: pointer;
-  opacity: 0.6;
-  transition: opacity 0.15s ease;
-}
-.masacre.sheet.alienSheet .description-section .alien-hability-controls a:hover,
-.masacre.sheet.alienSheet .abilities-section .alien-hability-controls a:hover {
-  opacity: 1;
-}
-.masacre.sheet.alienSheet .description-section .editor-container,
-.masacre.sheet.alienSheet .abilities-section .editor-container {
-  position: relative;
-  min-height: 100px;
-  border: 1px solid #c7b9a3;
-  border-radius: 4px;
-  background: #ffffff;
-  width: 100%;
-  padding: 12px;
-}
-.masacre.sheet.alienSheet .description-section .editor-container .editor,
-.masacre.sheet.alienSheet .abilities-section .editor-container .editor {
-  min-height: 100px;
-  height: 100%;
-  position: relative;
-}
-.masacre.sheet.alienSheet .description-section .editor-container .editor-edit,
-.masacre.sheet.alienSheet .abilities-section .editor-container .editor-edit {
-  position: absolute;
-  top: 8px;
-  right: 8px;
-  z-index: 1;
-  opacity: 0;
-  transition: opacity 0.15s ease;
-}
-.masacre.sheet.alienSheet .description-section .editor-container:hover .editor-edit,
-.masacre.sheet.alienSheet .abilities-section .editor-container:hover .editor-edit {
-  opacity: 1;
-}
-.masacre.sheet.alienSheet .description-section .editor-container .editor-content,
-.masacre.sheet.alienSheet .abilities-section .editor-container .editor-content {
-  min-height: 80px;
-  cursor: text;
-}
-.masacre.sheet.alienSheet .description-section .editor-container .editor,
-.masacre.sheet.alienSheet .abilities-section .editor-container .editor {
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-}
-.masacre.sheet.alienSheet .description-section .editor-container .editor-content,
-.masacre.sheet.alienSheet .abilities-section .editor-container .editor-content,
-.masacre.sheet.alienSheet .description-section .editor-container .ProseMirror,
-.masacre.sheet.alienSheet .abilities-section .editor-container .ProseMirror {
-  min-height: 60px;
-  width: 100%;
-  flex: 1;
-}
-.masacre.sheet.rankSheet {
-  padding: 16px;
-}
-.masacre.sheet.rankSheet .sheet-header {
-  margin-bottom: 24px;
-  border-bottom: 2px solid #c7b9a3;
-  padding-bottom: 12px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-.masacre.sheet.rankSheet .sheet-header h1 {
-  text-align: center;
-}
-.masacre.sheet.rankSheet .sheet-header .item-portrait {
-  width: 80px;
-  height: 80px;
-  border: 4px solid #000000;
-  object-fit: cover;
-  cursor: pointer;
-}
-.masacre.sheet.rankSheet .sheet-header .header-name {
-  flex: 1;
-  height: 80px;
-  text-align: left;
-  font-family: 'Caslon Antique', 'Times New Roman', serif;
-  font-size: 3rem;
-  font-weight: 400;
-  letter-spacing: 0.05em;
-  font-variant: small-caps;
-  letter-spacing: 0.1em;
-  color: #3a3a3a;
-  border: none;
-  background: transparent;
-  padding: 0;
-  margin: 0;
-  outline: none;
-}
-.masacre.sheet.rankSheet .sheet-header .header-name:focus {
-  border-bottom: 1px solid #c7b9a3;
-}
-.masacre.sheet.rankSheet .rank-content {
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-}
-.masacre.sheet.rankSheet .rank-value {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.masacre.sheet.rankSheet .rank-value .stat-box {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-}
-.masacre.sheet.rankSheet .rank-value .stat-box .stat-label {
-  display: flex;
-  flex-direction: column;
-  margin-bottom: 5px;
-}
-.masacre.sheet.rankSheet .rank-value .stat-box .stat-abbr {
-  font-family: 'Helvetica', Arial, sans-serif;
-  font-weight: 700;
-  font-size: 1.5rem;
-}
-.masacre.sheet.rankSheet .rank-value .stat-box .stat-desc {
-  font-family: 'Helvetica', Arial, sans-serif;
-  font-size: 0.6em;
-  font-weight: 700;
-}
-.masacre.sheet.rankSheet .rank-value .stat-box .stat-square {
-  width: 80px;
-  height: 80px;
-  border: 2px solid #000000;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.masacre.sheet.rankSheet .rank-value .stat-box .stat-square input[type="number"] {
-  width: 100%;
-  height: 100%;
-  border: none;
-  background: transparent;
-  text-align: center;
-  font-size: 2.5em;
-  font-weight: 700;
-  font-family: 'Helvetica', Arial, sans-serif;
-  padding: 0;
-  margin: 0;
-  -moz-appearance: textfield;
-}
-.masacre.sheet.rankSheet .rank-value .stat-box .stat-square input[type="number"]::-webkit-inner-spin-button,
-.masacre.sheet.rankSheet .rank-value .stat-box .stat-square input[type="number"]::-webkit-outer-spin-button {
-  -webkit-appearance: none;
-  margin: 0;
-}
-.masacre.sheet.rankSheet .rank-value .stat-box .stat-square input[type="number"]:focus {
-  outline: none;
-}
-.masacre.sheet.rankSheet .rank-value .stat-box .stat-abbr {
-  font-family: 'Caslon Antique', 'Times New Roman', serif;
-}
-.masacre.sheet.rankSheet .rank-value .stat-box .stat-desc {
-  font-size: 0.7em;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: #7a6f62;
-}
-.masacre.sheet.rankSheet .rank-value .stat-box .stat-square input {
-  font-size: 1.5rem;
-}
-.masacre.sheet.rankSheet .rank-details {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-.masacre.sheet.rankSheet .rank-details .field {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-.masacre.sheet.rankSheet .rank-details .field label {
-  font-family: 'Caslon Antique', 'Times New Roman', serif;
-  font-size: 1.5rem;
-  font-weight: 400;
-  letter-spacing: 0.05em;
-  margin: 0;
-  padding-bottom: 2px;
-  border-bottom: 1px solid #000000;
-  margin-bottom: 8px;
-}
-.masacre.sheet.rankSheet .rank-details .field input[type="text"] {
-  padding: 12px;
-  border: 1px solid #c7b9a3;
-  border-radius: 0;
-  background: transparent;
-  font-size: 1.15rem;
-}
-.masacre.sheet.rankSheet .rank-details .field input[type="text"]:focus {
-  border-color: #1f1b16;
-  outline: none;
-}
-.masacre.sheet.rankSheet .rank-details .editor-container {
-  position: relative;
-  min-height: 100px;
-  border: 1px solid #c7b9a3;
-  border-radius: 4px;
-  background: #ffffff;
-  width: 100%;
-  padding: 12px;
-}
-.masacre.sheet.rankSheet .rank-details .editor-container .editor {
-  min-height: 100px;
-  height: 100%;
-  position: relative;
-}
-.masacre.sheet.rankSheet .rank-details .editor-container .editor-edit {
-  position: absolute;
-  top: 8px;
-  right: 8px;
-  z-index: 1;
-  opacity: 0;
-  transition: opacity 0.15s ease;
-}
-.masacre.sheet.rankSheet .rank-details .editor-container:hover .editor-edit {
-  opacity: 1;
-}
-.masacre.sheet.rankSheet .rank-details .editor-container .editor-content {
-  min-height: 80px;
-  cursor: text;
-}
-.masacre.sheet.rankSheet .rank-details .editor-container .editor {
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-}
-.masacre.sheet.rankSheet .rank-details .editor-container .editor-content,
-.masacre.sheet.rankSheet .rank-details .editor-container .ProseMirror {
-  min-height: 60px;
-  width: 100%;
-  flex: 1;
-}
-.masacre.sheet.weaponSheet {
-  padding: 16px;
-}
-.masacre.sheet.weaponSheet .sheet-header {
-  margin-bottom: 24px;
-  border-bottom: 2px solid #c7b9a3;
-  padding-bottom: 12px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-.masacre.sheet.weaponSheet .sheet-header h1 {
-  text-align: center;
-}
-.masacre.sheet.weaponSheet .sheet-header .item-portrait {
-  width: 80px;
-  height: 80px;
-  border: 4px solid #000000;
-  object-fit: cover;
-  cursor: pointer;
-}
-.masacre.sheet.weaponSheet .sheet-header .header-name {
-  flex: 1;
-  height: 80px;
-  text-align: left;
-  font-family: 'Caslon Antique', 'Times New Roman', serif;
-  font-size: 3rem;
-  font-weight: 400;
-  letter-spacing: 0.05em;
-  font-variant: small-caps;
-  letter-spacing: 0.1em;
-  color: #3a3a3a;
-  border: none;
-  background: transparent;
-  padding: 0;
-  margin: 0;
-  outline: none;
-}
-.masacre.sheet.weaponSheet .sheet-header .header-name:focus {
-  border-bottom: 1px solid #c7b9a3;
-}
-.masacre.sheet.weaponSheet .weapon-content {
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-}
-.masacre.sheet.weaponSheet .weapon-stats .stats-table {
-  width: 100%;
-  margin-top: 12px;
-  border-collapse: collapse;
-}
-.masacre.sheet.weaponSheet .weapon-stats .stats-table th,
-.masacre.sheet.weaponSheet .weapon-stats .stats-table td {
-  padding: 4px;
-  text-align: center;
-  vertical-align: middle;
-  height: 80px;
-}
-.masacre.sheet.weaponSheet .weapon-stats .stats-table th {
-  padding-bottom: 8px;
-  height: auto;
-}
-.masacre.sheet.weaponSheet .weapon-stats .stats-table th .stat-label {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  width: 100%;
-}
-.masacre.sheet.weaponSheet .weapon-stats .stats-table th .stat-label .stat-abbr {
-  font-family: 'Caslon Antique', 'Times New Roman', serif;
-  font-size: 1.25rem;
-}
-.masacre.sheet.weaponSheet .weapon-stats .stats-table th .stat-label .stat-desc {
-  font-size: 0.65em;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: #7a6f62;
-}
-.masacre.sheet.weaponSheet .weapon-stats .stats-table td {
-  text-align: center;
-}
-.masacre.sheet.weaponSheet .weapon-stats .stats-table .stat-row-header {
-  font-weight: 700;
-  font-size: 0.875rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: #7a6f62;
+.masacre.characterSheet .flashbacks-title {
+  margin-bottom: -6px;
   text-align: right;
-  padding-right: 8px;
-  vertical-align: middle;
+  font: 400 40px/1 'Protest Strike', 'Barlow Semi Condensed', sans-serif;
 }
-.masacre.sheet.weaponSheet .weapon-stats .stats-table .stat-square {
-  aspect-ratio: 4 / 3;
+.masacre.characterSheet .flashback-item {
   display: flex;
   align-items: center;
-  justify-content: center;
-  height: 100%;
-  max-height: 80px;
-}
-.masacre.sheet.weaponSheet .weapon-stats .stats-table .stat-square .stat-value-selector {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-  width: 100%;
-  height: 100%;
-}
-.masacre.sheet.weaponSheet .weapon-stats .stats-table .stat-square .stat-value-selector .stat-arrow {
-  cursor: pointer;
-  color: #7a6f62;
-  font-size: 0.875rem;
-  transition: color 0.2s;
-  padding: 4px;
-  line-height: 1;
-}
-.masacre.sheet.weaponSheet .weapon-stats .stats-table .stat-square .stat-value-selector .stat-arrow:hover {
-  color: #3a3a3a;
-}
-.masacre.sheet.weaponSheet .weapon-stats .stats-table .stat-square .stat-value-selector .stat-arrow i {
-  display: block;
-}
-.masacre.sheet.weaponSheet .weapon-stats .stats-table .stat-square .stat-value-selector input {
-  font-size: 1.25rem;
-  text-align: center;
-  border: none;
-  background: transparent;
-  pointer-events: none;
-  width: 100%;
-}
-.masacre.sheet.weaponSheet .weapon-stats .stats-table .stat-square .stat-max-label {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  height: 100%;
-  font-size: 1.25rem;
-  text-align: center;
-  color: #1f1b16;
-}
-.masacre.sheet.weaponSheet .weapon-description {
-  flex: 1;
-}
-.masacre.sheet.weaponSheet .weapon-description .editor-container {
-  position: relative;
-  min-height: 100px;
-  border: 1px solid #c7b9a3;
-  border-radius: 4px;
-  background: #ffffff;
-  width: 100%;
-  padding: 12px;
-}
-.masacre.sheet.weaponSheet .weapon-description .editor-container .editor {
-  min-height: 100px;
-  height: 100%;
-  position: relative;
-}
-.masacre.sheet.weaponSheet .weapon-description .editor-container .editor-edit {
-  position: absolute;
-  top: 8px;
-  right: 8px;
-  z-index: 1;
-  opacity: 0;
-  transition: opacity 0.15s ease;
-}
-.masacre.sheet.weaponSheet .weapon-description .editor-container:hover .editor-edit {
-  opacity: 1;
-}
-.masacre.sheet.weaponSheet .weapon-description .editor-container .editor-content {
-  min-height: 80px;
-  cursor: text;
-}
-.masacre.sheet.weaponSheet .weapon-description .editor-container .editor {
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-}
-.masacre.sheet.weaponSheet .weapon-description .editor-container .editor-content,
-.masacre.sheet.weaponSheet .weapon-description .editor-container .ProseMirror {
-  min-height: 60px;
-  width: 100%;
-  flex: 1;
-}
-.masacre.sheet.alienHabilitySheet {
-  padding: 16px;
-}
-.masacre.sheet.alienHabilitySheet .sheet-header {
-  margin-bottom: 24px;
-  border-bottom: 2px solid #c7b9a3;
-  padding-bottom: 12px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-.masacre.sheet.alienHabilitySheet .sheet-header h1 {
-  text-align: center;
-}
-.masacre.sheet.alienHabilitySheet .sheet-header .item-portrait {
-  width: 80px;
-  height: 80px;
-  border: 4px solid #000000;
-  object-fit: cover;
-  cursor: pointer;
-}
-.masacre.sheet.alienHabilitySheet .sheet-header .header-name {
-  flex: 1;
-  height: 80px;
-  text-align: left;
-  font-family: 'Caslon Antique', 'Times New Roman', serif;
-  font-size: 3rem;
-  font-weight: 400;
-  letter-spacing: 0.05em;
-  font-variant: small-caps;
-  letter-spacing: 0.1em;
-  color: #3a3a3a;
-  border: none;
-  background: transparent;
-  padding: 0;
-  margin: 0;
-  outline: none;
-}
-.masacre.sheet.alienHabilitySheet .sheet-header .header-name:focus {
-  border-bottom: 1px solid #c7b9a3;
-}
-.masacre.sheet.alienHabilitySheet .alien-hability-content {
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-}
-.masacre.sheet.alienHabilitySheet .alien-hability-description {
-  flex: 1;
-}
-.masacre.sheet.alienHabilitySheet .alien-hability-description .editor-container {
-  position: relative;
-  min-height: 100px;
-  border: 1px solid #c7b9a3;
-  border-radius: 4px;
-  background: #ffffff;
-  width: 100%;
-  padding: 12px;
-}
-.masacre.sheet.alienHabilitySheet .alien-hability-description .editor-container .editor {
-  min-height: 100px;
-  height: 100%;
-  position: relative;
-}
-.masacre.sheet.alienHabilitySheet .alien-hability-description .editor-container .editor-edit {
-  position: absolute;
-  top: 8px;
-  right: 8px;
-  z-index: 1;
-  opacity: 0;
-  transition: opacity 0.15s ease;
-}
-.masacre.sheet.alienHabilitySheet .alien-hability-description .editor-container:hover .editor-edit {
-  opacity: 1;
-}
-.masacre.sheet.alienHabilitySheet .alien-hability-description .editor-container .editor-content {
-  min-height: 80px;
-  cursor: text;
-}
-.masacre.sheet.alienHabilitySheet .alien-hability-description .editor-container .editor {
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-}
-.masacre.sheet.alienHabilitySheet .alien-hability-description .editor-container .editor-content,
-.masacre.sheet.alienHabilitySheet .alien-hability-description .editor-container .ProseMirror {
-  min-height: 60px;
-  width: 100%;
-  flex: 1;
-}
-.masacre.sheet.equipmentSheet {
-  padding: 16px;
-}
-.masacre.sheet.equipmentSheet .sheet-header {
-  margin-bottom: 24px;
-  border-bottom: 2px solid #c7b9a3;
-  padding-bottom: 12px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-.masacre.sheet.equipmentSheet .sheet-header h1 {
-  text-align: center;
-}
-.masacre.sheet.equipmentSheet .sheet-header .item-portrait {
-  width: 80px;
-  height: 80px;
-  border: 4px solid #000000;
-  object-fit: cover;
-  cursor: pointer;
-}
-.masacre.sheet.equipmentSheet .sheet-header .header-name {
-  flex: 1;
-  height: 80px;
-  text-align: left;
-  font-family: 'Caslon Antique', 'Times New Roman', serif;
-  font-size: 3rem;
-  font-weight: 400;
-  letter-spacing: 0.05em;
-  font-variant: small-caps;
-  letter-spacing: 0.1em;
-  color: #3a3a3a;
-  border: none;
-  background: transparent;
-  padding: 0;
-  margin: 0;
-  outline: none;
-}
-.masacre.sheet.equipmentSheet .sheet-header .header-name:focus {
-  border-bottom: 1px solid #c7b9a3;
-}
-.masacre.sheet.equipmentSheet .equipment-content {
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-}
-.masacre.sheet.equipmentSheet .equipment-description {
-  flex: 1;
-}
-.masacre.sheet.equipmentSheet .equipment-description .editor-container {
-  position: relative;
-  min-height: 100px;
-  border: 1px solid #c7b9a3;
-  border-radius: 4px;
-  background: #ffffff;
-  width: 100%;
-  padding: 12px;
-}
-.masacre.sheet.equipmentSheet .equipment-description .editor-container .editor {
-  min-height: 100px;
-  height: 100%;
-  position: relative;
-}
-.masacre.sheet.equipmentSheet .equipment-description .editor-container .editor-edit {
-  position: absolute;
-  top: 8px;
-  right: 8px;
-  z-index: 1;
-  opacity: 0;
-  transition: opacity 0.15s ease;
-}
-.masacre.sheet.equipmentSheet .equipment-description .editor-container:hover .editor-edit {
-  opacity: 1;
-}
-.masacre.sheet.equipmentSheet .equipment-description .editor-container .editor-content {
-  min-height: 80px;
-  cursor: text;
-}
-.masacre.sheet.equipmentSheet .equipment-description .editor-container .editor {
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-}
-.masacre.sheet.equipmentSheet .equipment-description .editor-container .editor-content,
-.masacre.sheet.equipmentSheet .equipment-description .editor-container .ProseMirror {
-  min-height: 60px;
-  width: 100%;
-  flex: 1;
-}
-.masacre.sheet.resourceSheet {
-  padding: 16px;
-}
-.masacre.sheet.resourceSheet .sheet-header {
-  margin-bottom: 24px;
-  border-bottom: 2px solid #c7b9a3;
-  padding-bottom: 12px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-.masacre.sheet.resourceSheet .sheet-header h1 {
-  text-align: center;
-}
-.masacre.sheet.resourceSheet .sheet-header .item-portrait {
-  width: 80px;
-  height: 80px;
-  border: 4px solid #000000;
-  object-fit: cover;
-  cursor: pointer;
-}
-.masacre.sheet.resourceSheet .sheet-header .header-name {
-  flex: 1;
-  height: 80px;
-  text-align: left;
-  font-family: 'Caslon Antique', 'Times New Roman', serif;
-  font-size: 3rem;
-  font-weight: 400;
-  letter-spacing: 0.05em;
-  font-variant: small-caps;
-  letter-spacing: 0.1em;
-  color: #3a3a3a;
-  border: none;
-  background: transparent;
-  padding: 0;
-  margin: 0;
-  outline: none;
-}
-.masacre.sheet.resourceSheet .sheet-header .header-name:focus {
-  border-bottom: 1px solid #c7b9a3;
-}
-.masacre.sheet.resourceSheet .resource-content {
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-}
-.masacre.sheet.resourceSheet .resource-uses {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.masacre.sheet.resourceSheet .resource-uses .stat-box {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-}
-.masacre.sheet.resourceSheet .resource-uses .stat-box .stat-label {
-  display: flex;
-  flex-direction: column;
-  margin-bottom: 5px;
-}
-.masacre.sheet.resourceSheet .resource-uses .stat-box .stat-abbr {
-  font-family: 'Helvetica', Arial, sans-serif;
-  font-weight: 700;
-  font-size: 1.5rem;
-}
-.masacre.sheet.resourceSheet .resource-uses .stat-box .stat-desc {
-  font-family: 'Helvetica', Arial, sans-serif;
-  font-size: 0.6em;
-  font-weight: 700;
-}
-.masacre.sheet.resourceSheet .resource-uses .stat-box .stat-square {
-  width: 80px;
-  height: 80px;
-  border: 2px solid #000000;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.masacre.sheet.resourceSheet .resource-uses .stat-box .stat-square input[type="number"] {
-  width: 100%;
-  height: 100%;
-  border: none;
-  background: transparent;
-  text-align: center;
-  font-size: 2.5em;
-  font-weight: 700;
-  font-family: 'Helvetica', Arial, sans-serif;
-  padding: 0;
-  margin: 0;
-  -moz-appearance: textfield;
-}
-.masacre.sheet.resourceSheet .resource-uses .stat-box .stat-square input[type="number"]::-webkit-inner-spin-button,
-.masacre.sheet.resourceSheet .resource-uses .stat-box .stat-square input[type="number"]::-webkit-outer-spin-button {
-  -webkit-appearance: none;
-  margin: 0;
-}
-.masacre.sheet.resourceSheet .resource-uses .stat-box .stat-square input[type="number"]:focus {
-  outline: none;
-}
-.masacre.sheet.resourceSheet .resource-uses .stat-box .stat-abbr {
-  font-family: 'Caslon Antique', 'Times New Roman', serif;
-}
-.masacre.sheet.resourceSheet .resource-uses .stat-box .stat-desc {
-  font-size: 0.7em;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: #7a6f62;
-}
-.masacre.sheet.resourceSheet .resource-uses .stat-box .stat-square input {
-  font-size: 1.5rem;
-}
-.masacre.sheet.resourceSheet .resource-description {
-  flex: 1;
-}
-.masacre.sheet.resourceSheet .resource-description .editor-container {
-  position: relative;
-  min-height: 100px;
-  border: 1px solid #c7b9a3;
-  border-radius: 4px;
-  background: #ffffff;
-  width: 100%;
-  padding: 12px;
-}
-.masacre.sheet.resourceSheet .resource-description .editor-container .editor {
-  min-height: 100px;
-  height: 100%;
-  position: relative;
-}
-.masacre.sheet.resourceSheet .resource-description .editor-container .editor-edit {
-  position: absolute;
-  top: 8px;
-  right: 8px;
-  z-index: 1;
-  opacity: 0;
-  transition: opacity 0.15s ease;
-}
-.masacre.sheet.resourceSheet .resource-description .editor-container:hover .editor-edit {
-  opacity: 1;
-}
-.masacre.sheet.resourceSheet .resource-description .editor-container .editor-content {
-  min-height: 80px;
-  cursor: text;
-}
-.masacre.sheet.resourceSheet .resource-description .editor-container .editor {
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-}
-.masacre.sheet.resourceSheet .resource-description .editor-container .editor-content,
-.masacre.sheet.resourceSheet .resource-description .editor-container .ProseMirror {
-  min-height: 60px;
-  width: 100%;
-  flex: 1;
-}
-.masacre.sheet.medalSheet {
-  padding: 16px;
-}
-.masacre.sheet.medalSheet .sheet-header {
-  margin-bottom: 24px;
-  border-bottom: 2px solid #c7b9a3;
-  padding-bottom: 12px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-.masacre.sheet.medalSheet .sheet-header h1 {
-  text-align: center;
-}
-.masacre.sheet.medalSheet .sheet-header .item-portrait {
-  width: 80px;
-  height: 80px;
-  border: 4px solid #000000;
-  object-fit: cover;
-  cursor: pointer;
-}
-.masacre.sheet.medalSheet .sheet-header .header-name {
-  flex: 1;
-  height: 80px;
-  text-align: left;
-  font-family: 'Caslon Antique', 'Times New Roman', serif;
-  font-size: 3rem;
-  font-weight: 400;
-  letter-spacing: 0.05em;
-  font-variant: small-caps;
-  letter-spacing: 0.1em;
-  color: #3a3a3a;
-  border: none;
-  background: transparent;
-  padding: 0;
-  margin: 0;
-  outline: none;
-}
-.masacre.sheet.medalSheet .sheet-header .header-name:focus {
-  border-bottom: 1px solid #c7b9a3;
-}
-.masacre.sheet.medalSheet .medal-content {
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-}
-.masacre.sheet.medalSheet .medal-bars {
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
-  align-items: flex-start;
   gap: 8px;
+  min-height: 45px;
+  padding: 4px 8px;
+  background: var(--hueso);
+  border: 3px solid var(--tinta);
 }
-.masacre.sheet.medalSheet .medal-bars .stat-box {
-  display: flex;
-  flex-direction: column;
-  width: 80px;
-  height: 80px;
-  aspect-ratio: 1 / 1;
-  align-items: center;
+.masacre.characterSheet .flashback-item + .flashback-item {
+  border-top-width: 0;
+}
+.masacre.characterSheet .flashback-item input,
+.masacre.characterSheet .flashback-item .flashback-fixed-text {
+  flex: 1;
+  height: 32px;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 32px;
+}
+.masacre.characterSheet .flashback-item[data-state="0"] {
+  background: repeating-linear-gradient(135deg, var(--hueso) 0 5px, var(--hueso-sombra) 5px 8px);
+}
+.masacre.characterSheet .flashback-item[data-state="1"] .tri-state-toggle {
+  background: linear-gradient(to top right, var(--tinta) 50%, var(--flota) 51%);
+}
+.masacre.characterSheet .flashback-item[data-state="2"] {
+  background: var(--tinta);
+  color: var(--hueso);
+}
+.masacre.characterSheet .flashback-item[data-state="2"] .tri-state-toggle {
+  background: var(--carne);
+  border-color: var(--carne);
+}
+.masacre.characterSheet .flashback-item[data-state="2"] .tri-state-toggle:focus-visible {
+  outline-color: var(--hueso);
+}
+.masacre.characterSheet .flashback-item[data-state="2"] input,
+.masacre.characterSheet .flashback-item[data-state="2"] .flashback-fixed-text {
+  text-decoration: line-through 3px var(--carne);
+}
+.masacre.characterSheet .tri-state-toggle {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  background: var(--hueso);
+  border: 3px solid var(--tinta);
+}
+.masacre.characterSheet .rank-details .rank-name {
+  font: 400 24px/1.1 'Protest Strike', 'Barlow Semi Condensed', sans-serif;
+}
+.masacre.characterSheet .rank-details h4 {
+  margin-top: 8px;
+  font-weight: 700;
+}
+.masacre.characterSheet .rank-details .cita {
+  margin: 8px 0;
+}
+@container (max-width: 980px) {
+  .masacre.characterSheet .main-content {
+    grid-template-columns: minmax(0, 1fr);
+    padding-top: 0;
+  }
+  .masacre.characterSheet .center-column {
+    display: contents;
+  }
+  .masacre.characterSheet .lomo {
+    display: none;
+  }
+  .masacre.characterSheet .stats-fijas {
+    order: -1;
+    top: 0;
+    flex-direction: row;
+    justify-content: center;
+    gap: 40px;
+    margin: 0 -28px;
+    padding: 28px 28px 10px;
+  }
+  .masacre.characterSheet .stat-box {
+    display: grid;
+    grid-template-columns: auto 90px;
+    align-items: center;
+    column-gap: 10px;
+  }
+  .masacre.characterSheet .stat-box input {
+    height: 66px;
+    font-size: 66px;
+  }
+  .masacre.characterSheet .stat-desc {
+    grid-column: 1 / -1;
+  }
+}
+.masacre.alienSheet .main-content {
+  grid-template-columns: 250px minmax(0, 1fr);
+  min-height: 100%;
+}
+.masacre.alienSheet .left-column {
+  gap: 12px;
+  margin: -40px 0 -34px;
+  padding: 34px 18px 20px;
+  background: var(--tinta);
+}
+.masacre.alienSheet .left-column :focus-visible {
+  outline-color: var(--hueso);
+}
+.masacre.alienSheet .hazard-battle {
+  display: grid;
+  grid-template-columns: 74px 74px;
+  justify-content: center;
+  gap: 6px 8px;
+  color: var(--hueso);
   text-align: center;
+  font-weight: 600;
 }
-.masacre.sheet.medalSheet .medal-bars .stat-box .stat-label {
-  display: flex;
-  flex-direction: column;
-  margin-bottom: 5px;
+.masacre.alienSheet .hazard-battle h4 {
+  grid-column: 1 / -1;
+  font: 400 21px/1 'Protest Strike', 'Barlow Semi Condensed', sans-serif;
 }
-.masacre.sheet.medalSheet .medal-bars .stat-box .stat-abbr {
-  font-family: 'Helvetica', Arial, sans-serif;
-  font-weight: 700;
-  font-size: 1.5rem;
-}
-.masacre.sheet.medalSheet .medal-bars .stat-box .stat-desc {
-  font-family: 'Helvetica', Arial, sans-serif;
-  font-size: 0.6em;
-  font-weight: 700;
-}
-.masacre.sheet.medalSheet .medal-bars .stat-box .stat-square {
-  width: 80px;
-  height: 80px;
-  border: 2px solid #000000;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.masacre.sheet.medalSheet .medal-bars .stat-box .stat-square input[type="number"] {
-  width: 100%;
-  height: 100%;
-  border: none;
-  background: transparent;
-  text-align: center;
-  font-size: 2.5em;
-  font-weight: 700;
-  font-family: 'Helvetica', Arial, sans-serif;
-  padding: 0;
-  margin: 0;
-  -moz-appearance: textfield;
-}
-.masacre.sheet.medalSheet .medal-bars .stat-box .stat-square input[type="number"]::-webkit-inner-spin-button,
-.masacre.sheet.medalSheet .medal-bars .stat-box .stat-square input[type="number"]::-webkit-outer-spin-button {
-  -webkit-appearance: none;
-  margin: 0;
-}
-.masacre.sheet.medalSheet .medal-bars .stat-box .stat-square input[type="number"]:focus {
-  outline: none;
-}
-.masacre.sheet.medalSheet .medal-bars .stat-box .stat-square {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  height: 100%;
-}
-.masacre.sheet.medalSheet .medal-bars .stat-box .stat-square .stat-value-selector {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-  width: 100%;
-  height: 100%;
-}
-.masacre.sheet.medalSheet .medal-bars .stat-box .stat-square .stat-value-selector .stat-arrow {
-  cursor: pointer;
-  color: #7a6f62;
-  font-size: 0.875rem;
-  transition: color 0.2s;
-  padding: 4px;
-  line-height: 1;
-}
-.masacre.sheet.medalSheet .medal-bars .stat-box .stat-square .stat-value-selector .stat-arrow:hover {
-  color: #3a3a3a;
-}
-.masacre.sheet.medalSheet .medal-bars .stat-box .stat-square .stat-value-selector .stat-arrow i {
+.masacre.alienSheet .hazard-battle input {
   display: block;
-}
-.masacre.sheet.medalSheet .medal-bars .stat-box .stat-square .stat-value-selector input {
-  font-size: 1.5rem;
+  width: 74px;
+  height: 52px;
+  background: var(--hueso);
+  color: var(--tinta);
   text-align: center;
-  border: none;
-  background: transparent;
-  pointer-events: none;
-  width: 100%;
+  font: 400 32px 'Protest Strike', 'Barlow Semi Condensed', sans-serif;
 }
-.masacre.sheet.medalSheet .medal-description {
-  flex: 1;
+@container (max-width: 700px) {
+  .masacre.alienSheet .main-content {
+    grid-template-columns: 200px minmax(0, 1fr);
+  }
 }
-.masacre.sheet.medalSheet .medal-description .editor-container {
-  position: relative;
-  min-height: 100px;
-  border: 1px solid #c7b9a3;
-  border-radius: 4px;
-  background: #ffffff;
-  width: 100%;
-  padding: 12px;
-}
-.masacre.sheet.medalSheet .medal-description .editor-container .editor {
-  min-height: 100px;
-  height: 100%;
-  position: relative;
-}
-.masacre.sheet.medalSheet .medal-description .editor-container .editor-edit {
-  position: absolute;
-  top: 8px;
-  right: 8px;
-  z-index: 1;
-  opacity: 0;
-  transition: opacity 0.15s ease;
-}
-.masacre.sheet.medalSheet .medal-description .editor-container:hover .editor-edit {
-  opacity: 1;
-}
-.masacre.sheet.medalSheet .medal-description .editor-container .editor-content {
-  min-height: 80px;
-  cursor: text;
-}
-.masacre.sheet.medalSheet .medal-description .editor-container .editor {
+.masacre .item-content {
   display: flex;
   flex-direction: column;
-  width: 100%;
+  gap: 20px;
+  padding: 40px 28px 30px;
 }
-.masacre.sheet.medalSheet .medal-description .editor-container .editor-content,
-.masacre.sheet.medalSheet .medal-description .editor-container .ProseMirror {
-  min-height: 60px;
-  width: 100%;
+.masacre .item-description {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+.masacre .item-description .editor-texto {
   flex: 1;
 }
-.masacre.sheet.general .portrait {
-  height: 150px;
+.masacre .stats-table {
+  width: 100%;
+  margin: 0;
+  border: 0;
+  border-collapse: collapse;
+  background: none;
+}
+.masacre .stats-table :is(thead, tbody, tr) {
+  background: none;
+  border: 0;
+  color: var(--tinta);
+}
+.masacre .stats-table :is(th, td) {
+  padding: 5px 6px;
+  text-align: center;
+  color: inherit;
+  background: none;
+}
+.masacre .stats-table thead th {
+  font: 400 27px/1 'Protest Strike', 'Barlow Semi Condensed', sans-serif;
+  vertical-align: bottom;
+}
+.masacre .stats-table thead small {
+  display: block;
+  font: 600 15px/1.2 'Barlow Semi Condensed', sans-serif;
+}
+.masacre .stats-table tbody th {
+  width: 120px;
+  text-align: left;
+  font: 400 21px 'Protest Strike', 'Barlow Semi Condensed', sans-serif;
+}
+.masacre .stat-max-label {
+  display: grid;
+  place-items: center;
+  height: 52px;
+  background: var(--tinta);
+  color: var(--flota);
+  clip-path: var(--corte);
+  font: 400 27px 'Protest Strike', 'Barlow Semi Condensed', sans-serif;
+}
+.masacre .medal-bars__fila {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 22px;
+}
+.masacre .medal-bars__fila .stat-value-selector {
+  width: 220px;
+}
+.masacre .medal-bars__fila .barra {
+  width: 22px;
+  height: 52px;
+  margin-right: 10px;
+}
+.masacre .rank-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.masacre .rank-fields .section-title {
+  margin-bottom: 0;
+}
+.masacre .rank-fields .etiqueta {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 16px;
+  font-weight: 700;
+}
+.masacre .rank-fields .editor-texto {
+  min-height: 72px;
+  font-size: 15px;
+}
+.masacre .rank-fields .editor-texto.cita {
+  font-size: 25px;
+}
+.masacre .rank-fields input {
+  width: 100%;
+  height: 38px;
+  padding: 0 10px;
+  background: var(--hueso);
+  border: 3px solid var(--tinta);
+  font-weight: 600;
 }

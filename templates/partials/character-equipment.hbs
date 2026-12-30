@@ -1,37 +1,19 @@
 <section class="equipment">
     <h3 class="section-title">{{toUpperCase (localize "masacre.character.equipment")}}</h3>
-    <div class="equipment-list">
-        {{#each actor.system.equipment as |equip|}}
-        <li class="equipment-item" data-item-id="{{equip._id}}">
-            <div class="equipment-row">
-                <span class="equipment-col equipment-col-name equipment-name-toggle" data-item-id="{{equip._id}}">{{equip.name}}</span>
-                <span class="equipment-col equipment-col-uses">
-                    {{#times equip.system.uses}}
-                    <label class="skull-toggle">
-                        <input type="checkbox" class="equipment-use-checkbox" data-item-id="{{../equip._id}}" data-index="{{index}}"/>
-                        <i class="fa-regular fa-skull skull-off"></i>
-                        <i class="fa-solid fa-skull skull-on"></i>
-                    </label>
-                    {{/times}}
+    <ul class="lista-objetos">
+        {{#each equipo as |fila|}}
+        <li class="fila-objeto draggable{{#if fila.abierto}} abierto{{/if}}" data-item-id="{{fila.id}}">
+            <div class="fila">
+                <button type="button" class="nombre" data-action="desplegar" aria-expanded="{{fila.abierto}}" title="{{localize 'masacre.general.expand'}}">{{fila.name}}</button>
+                <span class="usos">
+                    {{#each fila.usos as |uso|}}
+                    <button type="button" class="skull-toggle" data-action="alternarUso" data-index="{{uso.index}}" aria-pressed="{{uso.usado}}" aria-label="{{localize 'masacre.resource.used'}}: {{fila.name}}"></button>
+                    {{/each}}
                 </span>
-                <span class="equipment-col equipment-col-controls">
-                    <a class="itemControl" data-action="info" title="{{localize 'masacre.general.info'}}">
-                        <i class="fas fa-info-circle"></i>
-                    </a>
-                    {{#if @root.isGM}}
-                    <a class="itemControl" data-action="edit" title="{{localize 'masacre.general.edit'}}">
-                        <i class="fas fa-edit"></i>
-                    </a>
-                    <a class="itemControl" data-action="delete" title="{{localize 'masacre.general.delete'}}">
-                        <i class="fas fa-trash"></i>
-                    </a>
-                    {{/if}}
-                </span>
+                {{> "systems/masacre/templates/partials/item-controls.hbs" fila=fila}}
             </div>
-            <div class="equipment-description" data-item-id="{{equip._id}}" style="display: none;">
-                <p>{{{equip.system.description}}}</p>
-            </div>
+            <div class="descripcion">{{{fila.descripcion}}}</div>
         </li>
         {{/each}}
-    </div>
+    </ul>
 </section>

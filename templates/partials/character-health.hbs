@@ -1,29 +1,17 @@
 <section class="health">
     <h3 class="section-title">{{toUpperCase (localize "masacre.character.wounds")}}</h3>
     <div class="health-statuses">
-        <div class="health-item">
-            <label>{{toUpperCase (localize "masacre.character.woundsMadeMess")}}</label>
-            <label class="skull-toggle">
-                <input name="system.wounds.madeMess" type="checkbox" {{#if actor.system.wounds.madeMess}}checked{{/if}}/>
-                <i class="fa-regular fa-skull skull-off"></i>
-                <i class="fa-solid fa-skull skull-on"></i>
-            </label>
-        </div>
-        <div class="health-item">
-            <label>{{toUpperCase (localize "masacre.character.woundsCrippled")}}</label>
-            <label class="skull-toggle">
-                <input name="system.wounds.crippled" type="checkbox" {{#if actor.system.wounds.crippled}}checked{{/if}}/>
-                <i class="fa-regular fa-skull skull-off"></i>
-                <i class="fa-solid fa-skull skull-on"></i>
-            </label>
-        </div>
-        <div class="health-item">
-            <label>{{toUpperCase (localize "masacre.character.woundsDeath")}}</label>
-            <label class="skull-toggle">
-                <input name="system.wounds.death" type="checkbox" {{#if actor.system.wounds.death}}checked{{/if}}/>
-                <i class="fa-regular fa-skull skull-off"></i>
-                <i class="fa-solid fa-skull skull-on"></i>
-            </label>
-        </div>
+        <label class="health-item">
+            <span>{{toUpperCase (localize "masacre.character.woundsMadeMess")}}</span>
+            <input class="skull-toggle skull-toggle-lg" name="system.wounds.madeMess" type="checkbox" {{checked system.wounds.madeMess}}/>
+        </label>
+        <label class="health-item">
+            <span>{{toUpperCase (localize "masacre.character.woundsCrippled")}}</span>
+            <input class="skull-toggle skull-toggle-lg" name="system.wounds.crippled" type="checkbox" {{checked system.wounds.crippled}}/>
+        </label>
+        <label class="health-item">
+            <span>{{toUpperCase (localize "masacre.character.woundsDeath")}}</span>
+            <input class="skull-toggle skull-toggle-lg" name="system.wounds.death" type="checkbox" {{checked system.wounds.death}}/>
+        </label>
     </div>
 </section>

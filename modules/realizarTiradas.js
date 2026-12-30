@@ -9,26 +9,14 @@ realizarTiradas.actor = {
             type: "hability"
         });
 
-        console.log(rollResult);
+        const combatiente = actor.token?.combatant
+            ?? game.combat?.combatants.find(c => c.actor?.id === actor.id);
+        if (combatiente) await game.combat.setInitiative(combatiente.id, this.valorIniciativa(rollResult, dataset.value));
+    },
 
-        let value = 0;
-
-        if(rollResult <= dataset.value) {
-            value = rollResult;
-        } 
-        else {
-            value = rollResult - 10;
-        }
-
-        if (actor?.sheet?.setInitiative) {
-            await actor.sheet.setInitiative(value);
-            return;
-        }
-
-        if (!game.combat) return;
-
-        const combatant = game.combat.combatants.find(c => c.actor?.id === actor.id);
-        if (combatant) await game.combat.setInitiative(combatant.id, value);
+    // Primero actúan los éxitos, de mayor a menor, y después los fallos, de mayor a menor.
+    valorIniciativa(resultado, valor) {
+        return resultado <= Number(valor) ? resultado : resultado - 10;
     },
 
     async hability(actor, dataset) {
@@ -73,7 +61,7 @@ realizarTiradas.item = {
     async bajas(actor, dataset) {
 
         if(dataset.type != "bajas") return;
-        if(dataset.value === "0" || dataset.value === undefined)  return;
+        if(["", "-", "0", undefined].includes(dataset.value) || !foundry.dice.Roll.validate(dataset.value)) return;
 
         let roll = new foundry.dice.Roll(dataset.value);
         await roll.evaluate();
@@ -87,7 +75,8 @@ realizarTiradas.item = {
             stat: dataset.stat,
             weapon: dataset.weapon,
             value: dataset.value,
-            result: rollResult
+            result: rollResult,
+            larga: rollResult > 99
         };
 
         const plantillaChat = await foundry.applications.handlebars.renderTemplate("systems/masacre/templates/messages/rollCasualtiesResult.hbs", miDataset);
@@ -97,7 +86,8 @@ realizarTiradas.item = {
                 style: CONST.CHAT_MESSAGE_STYLES.OTHER,
                 speaker: foundry.documents.ChatMessage.getSpeaker({ actor }),
                 content: plantillaChat,
-                rolls: [roll]
+                rolls: [roll],
+                flags: { masacre: { bajas: { actorUuid: actor.uuid, cantidad: rollResult, aplicadas: false } } }
             });
     },
 }
@@ -116,9 +106,6 @@ realizarTiradas.general = {
                 else
                     await realizarTiradas.actor.hability(actor, dataset);
                 break;
-            // case "initiative":
-            //     await realizarTiradas.actor.initiative(actor, dataset);
-            //     break;
             default:
                 console.error("Tipo de tirada no reconocido");
                 throw new Error("Tipo de tirada no reconocido");

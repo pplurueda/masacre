@@ -1,11 +1,11 @@
 <section class="character-history">
     <h3 class="section-title">{{toUpperCase (localize "masacre.character.history")}}</h3>
     <div class="field">
-        <label for="survivedMissions">{{localize "masacre.character.historySurvivedMissions"}}</label>
-        <input name="system.history.survivedMissions" type="number" value="{{actor.system.history.survivedMissions}}"/>
+        <label for="{{rootId}}-missions">{{localize "masacre.character.historySurvivedMissions"}}</label>
+        <input id="{{rootId}}-missions" name="system.history.survivedMissions" type="number" min="0" step="1" value="{{system.history.survivedMissions}}"/>
     </div>
     <div class="field">
-        <label for="injuriesSuffered">{{localize "masacre.character.historyInjuriesSuffered"}}</label>
-        <input name="system.history.injuriesSuffered" type="number" value="{{actor.system.history.injuriesSuffered}}"/>
+        <label for="{{rootId}}-injuries">{{localize "masacre.character.historyInjuriesSuffered"}}</label>
+        <input id="{{rootId}}-injuries" name="system.history.injuriesSuffered" type="number" min="0" step="1" value="{{system.history.injuriesSuffered}}"/>
     </div>
 </section>

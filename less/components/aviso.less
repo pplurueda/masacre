@@ -1,0 +1,34 @@
+//main: ../masacre.less
+
+.masacre-aviso {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 18px;
+  background: var(--flota);
+  color: var(--tinta);
+  clip-path: var(--corte);
+  font: 400 21px/1.1 @titular;
+  text-shadow: none;
+
+  b {
+    flex: none;
+    padding: 5px 10px;
+    background: var(--tinta);
+    color: var(--flota);
+    font: 400 32px/1 @titular;
+  }
+}
+
+.masacre-aviso--bajas { background: var(--carne); b { color: var(--carne); } }
+.masacre-aviso--error { background: var(--hueso); b { color: var(--hueso); } }
+
+// El marco de Foundry desaparece solo en los avisos del sistema.
+.notification:has(.masacre-aviso) {
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+
+  &::before { content: none; }
+}

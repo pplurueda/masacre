@@ -1,10 +1,10 @@
 <section class="character-info">
     <div class="field">
-        <label for="level">{{localize "masacre.character.level"}}</label>
-        <label class="info-level">{{actor.system.level}}</label>
+        <span>{{localize "masacre.character.level"}}</span>
+        <span class="info-level">{{system.level}}</span>
     </div>
     <div class="field">
-        <label for="reputacion">{{localize "masacre.character.reputation"}}</label>
-        <input name="system.reputation" type="text" value="{{actor.system.reputation}}" placeholder="{{localize 'masacre.character.reputation'}}"/>
+        <label for="{{rootId}}-reputation">{{localize "masacre.character.reputation"}}</label>
+        <input id="{{rootId}}-reputation" class="ancho" name="system.reputation" type="text" value="{{system.reputation}}"/>
     </div>
 </section>

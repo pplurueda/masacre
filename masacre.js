@@ -11,6 +11,9 @@ import {MedalDataModel} from './modules/documents/dataModels/MedalDataModel.mjs'
 
 import {MasacreActor} from './modules/objects/MasacreActor.mjs';
 import {MasacreItem} from './modules/objects/MasacreItem.mjs';
+import {MasacreCombat} from './modules/objects/MasacreCombat.mjs';
+
+import {alPintarMensaje} from './modules/bajas.mjs';
 
 import {CharacterSheet} from './modules/sheets/CharacterSheet.mjs';
 import {AlienSheet} from './modules/sheets/AlienSheet.mjs';
@@ -24,25 +27,25 @@ import {MedalSheet} from './modules/sheets/MedalSheet.mjs';
 
 async function preloadHandlebarsTemplates() {
     const paths = [
+        "systems/masacre/templates/partials/sheet-header.hbs",
+        "systems/masacre/templates/partials/item-controls.hbs",
+        "systems/masacre/templates/partials/rich-text.hbs",
+        "systems/masacre/templates/partials/flashback-list.hbs",
         "systems/masacre/templates/partials/character-info.hbs",
         "systems/masacre/templates/partials/character-creatures-killed.hbs",
         "systems/masacre/templates/partials/character-health.hbs",
         "systems/masacre/templates/partials/character-once-per-planet.hbs",
         "systems/masacre/templates/partials/character-weapons.hbs",
         "systems/masacre/templates/partials/character-stats.hbs",
-        "systems/masacre/templates/partials/character-qualities.hbs",
-        "systems/masacre/templates/partials/character-flaws.hbs",
         "systems/masacre/templates/partials/character-rank-details.hbs",
         "systems/masacre/templates/partials/character-equipment.hbs",
         "systems/masacre/templates/partials/character-medals.hbs",
         "systems/masacre/templates/partials/character-resources.hbs",
         "systems/masacre/templates/partials/character-history.hbs",
         "systems/masacre/templates/partials/alien-stats-section.hbs",
-        "systems/masacre/templates/partials/alien-hp-section.hbs",
         "systems/masacre/templates/partials/alien-hazard-sheets-section.hbs",
         "systems/masacre/templates/partials/alien-description-section.hbs",
-        "systems/masacre/templates/partials/alien-abilities-section.hbs",
-        "systems/masacre/templates/partials/alien-hability-item.hbs"
+        "systems/masacre/templates/partials/alien-abilities-section.hbs"
     ];
 
     return foundry.applications.handlebars.loadTemplates(paths);
@@ -59,6 +62,8 @@ Hooks.once("init", function(){
         alien: AlienDataModel        
     };
 
+    CONFIG.Combat.documentClass = MasacreCombat;
+
     CONFIG.Item.documentClass = MasacreItem;
     CONFIG.Item.dataModels = {
         rank: RankDataModel,
@@ -74,52 +79,22 @@ Hooks.once("init", function(){
     const { Actor, Item } = foundry.documents;
 
     DocumentSheetConfig.unregisterSheet(Actor, "core", ActorSheetV2);
-    DocumentSheetConfig.registerSheet(Actor, "masacre", CharacterSheet, {makeDefault: true, types: ["character"]});
-    DocumentSheetConfig.registerSheet(Actor, "masacre", AlienSheet, {makeDefault: true, types: ["alien"]});
+    DocumentSheetConfig.registerSheet(Actor, "masacre", CharacterSheet, {makeDefault: true, types: ["character"], themes: null});
+    DocumentSheetConfig.registerSheet(Actor, "masacre", AlienSheet, {makeDefault: true, types: ["alien"], themes: null});
 
     DocumentSheetConfig.unregisterSheet(Item, "core", ItemSheetV2);
-    DocumentSheetConfig.registerSheet(Item, "masacre", RankSheet, {makeDefault: true, types: ["rank"]});
-    DocumentSheetConfig.registerSheet(Item, "masacre", WeaponSheet, {makeDefault: true, types: ["weapon"]});
-    DocumentSheetConfig.registerSheet(Item, "masacre", AlienHabilitySheet, {makeDefault: true, types: ["alienHability"]});
-    DocumentSheetConfig.registerSheet(Item, "masacre", EquipmentSheet, {makeDefault: true, types: ["equipment"]});
-    DocumentSheetConfig.registerSheet(Item, "masacre", ResourceSheet, {makeDefault: true, types: ["resource"]});
-    DocumentSheetConfig.registerSheet(Item, "masacre", MedalSheet, {makeDefault: true, types: ["medal"]});
+    DocumentSheetConfig.registerSheet(Item, "masacre", RankSheet, {makeDefault: true, types: ["rank"], themes: null});
+    DocumentSheetConfig.registerSheet(Item, "masacre", WeaponSheet, {makeDefault: true, types: ["weapon"], themes: null});
+    DocumentSheetConfig.registerSheet(Item, "masacre", AlienHabilitySheet, {makeDefault: true, types: ["alienHability"], themes: null});
+    DocumentSheetConfig.registerSheet(Item, "masacre", EquipmentSheet, {makeDefault: true, types: ["equipment"], themes: null});
+    DocumentSheetConfig.registerSheet(Item, "masacre", ResourceSheet, {makeDefault: true, types: ["resource"], themes: null});
+    DocumentSheetConfig.registerSheet(Item, "masacre", MedalSheet, {makeDefault: true, types: ["medal"], themes: null});
 
     preloadHandlebarsTemplates();
-
-    Handlebars.registerHelper('eachProperty', function(context, options) {
-        
-        var ret = "";
-        var index = 0;
-
-        for(var prop in context)
-        {
-            ret = ret + options.fn({propiedad:prop, valor:context[prop], indice:index});
-            index++;
-        }
-        
-        return ret; 
-    });
-
-    Handlebars.registerHelper('concat', function(...args) {
-
-        args.pop();
-        return args.join('');
-      });
-
-    Handlebars.registerHelper('toLowerCase', function (str) {
-
-        return str.toLowerCase();
-    });
 
     Handlebars.registerHelper('toUpperCase', function (str) {
         
         return str.toUpperCase();
-    });
-
-    Handlebars.registerHelper('eq', function (a, b) {
-        
-        return a === b;
     });
 
     Handlebars.registerHelper('times', function(n, options) {
@@ -131,48 +106,4 @@ Hooks.once("init", function(){
     });
 });
 
-Hooks.on("renderChatMessageHTML", (message, html, data) => {
-    
-    const button = html.querySelector('.add-casualties-btn');
-    if (!button) return;
-    
-    button.addEventListener('click', async (event) => {
-        event.preventDefault();
-        
-        const actorId = button.dataset.actorId;
-        const casualties = parseInt(button.dataset.casualties) || 0;
-        
-        const actor = game.actors.get(actorId);
-        if (!actor) {
-            ui.notifications.error("Actor not found");
-            return;
-        }
-        
-        const currentCasualties = actor.system.deathAliens.current || 0;
-        const newCasualties = currentCasualties + casualties;
-        
-        await actor.update({ "system.deathAliens.current": newCasualties });
-
-        const totalCasualties = actor.system.deathAliens.total || 0;
-        const newTotalCasualties = totalCasualties + casualties;
-
-        await actor.update({ "system.deathAliens.total": newTotalCasualties });
-        
-        ui.notifications.info(`${casualties} bajas añadidas. Total: ${newCasualties}`);
-    });
-});
-
-Hooks.on("combatRound", (combat, updateData, updateOptions) => {
-
-    if(updateOptions.direction != 1) return;
-
-    console.log("NUEVO ROUND");
-    console.log("Combat", combat);
-    console.log("UpdateData", updateData);
-    console.log("UpdateOptions", updateOptions);
-
-    for(const combatant of combat.combatants) {
-        
-        combat.setInitiative(combatant.id, undefined);
-    }
-});
+Hooks.on("renderChatMessageHTML", alPintarMensaje);

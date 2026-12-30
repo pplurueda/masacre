@@ -1,8 +1,14 @@
 <section class="abilities-section">
     <h3 class="section-title">{{toUpperCase (localize "masacre.alien.abilities")}}</h3>
-    <div class="alien-habilities-list">
-        {{#each actor.system.alienHabilities as |hability|}}
-        {{> "systems/masacre/templates/partials/alien-hability-item.hbs" hability=hability}}
+    <ul class="lista-objetos">
+        {{#each habilidades as |fila|}}
+        <li class="fila-objeto draggable{{#if fila.abierto}} abierto{{/if}}" data-item-id="{{fila.id}}">
+            <div class="fila">
+                <button type="button" class="nombre" data-action="desplegar" aria-expanded="{{fila.abierto}}" title="{{localize 'masacre.general.expand'}}">{{fila.name}}</button>
+                {{> "systems/masacre/templates/partials/item-controls.hbs" fila=fila}}
+            </div>
+            <div class="descripcion">{{{fila.descripcion}}}</div>
+        </li>
         {{/each}}
-    </div>
+    </ul>
 </section>

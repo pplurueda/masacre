@@ -1,0 +1,114 @@
+//main: ../masacre.less
+
+.masacre {
+  .field {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 16px;
+    font-weight: 600;
+
+    & + .field { margin-top: 6px; }
+
+    input {
+      flex: none;
+      width: 84px;
+      height: 34px;
+      background: var(--hueso);
+      border: @borde;
+      text-align: center;
+      font: 400 20px/1 @titular;
+    }
+
+    input.ancho {
+      width: 190px;
+      padding: 0 8px;
+      text-align: left;
+      font: 600 16px @texto;
+    }
+  }
+
+  .info-level {
+    width: 84px;
+    text-align: center;
+    font: 400 30px/1 @titular;
+  }
+
+  .stat-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    color: var(--hueso);
+
+    .stat-abbr {
+      font: 400 38px/1 @titular;
+      background: var(--flota);
+      color: var(--tinta);
+      padding: 6px 20px 8px;
+      clip-path: var(--placa);
+    }
+
+    button.stat-abbr:hover:not(:disabled) { background: var(--carne); }
+
+    // clip-path recorta el contorno de foco: se dibuja por dentro.
+    button.stat-abbr:focus-visible { outline: 3px solid var(--tinta); outline-offset: -7px; }
+
+    input {
+      width: 100%;
+      height: 118px;
+      text-align: center;
+      font: 400 118px/1 @titular;
+      color: var(--flota);
+    }
+
+    .stat-desc { font-size: 16px; font-weight: 600; line-height: 1.15; }
+  }
+
+  .stat-box--peligro {
+    .stat-abbr { background: none; color: var(--carne); font-size: 30px; padding: 0; clip-path: none; }
+    input { height: 82px; font-size: 80px; color: var(--carne); }
+  }
+
+  .stat-value-selector {
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr) 40px;
+    align-items: center;
+    height: 62px;
+    background: var(--hueso);
+    border: @borde;
+
+    input { width: 100%; text-align: center; font: 400 31px @titular; }
+    button { height: 100%; display: grid; place-items: center; font-size: 22px; }
+    button:hover:not(:disabled) { background: var(--carne); }
+  }
+
+  .valor-grande {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+
+    input {
+      width: 96px;
+      height: 76px;
+      background: var(--hueso);
+      border: @borde;
+      text-align: center;
+      font: 400 46px/1 @titular;
+    }
+
+    label { font: 400 28px/1 @titular; }
+    small { display: block; font: 600 16px/1.3 @texto; }
+  }
+}
+
+.masacre .barra,
+.masacre-tarjeta .barra {
+  display: inline-block;
+  width: 11px;
+  height: 24px;
+  margin-right: 4px;
+  background: currentColor;
+  transform: skewX(-14deg);
+}

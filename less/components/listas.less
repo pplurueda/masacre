@@ -1,0 +1,100 @@
+//main: ../masacre.less
+
+.masacre {
+  .fila-objeto {
+    background: var(--hueso);
+    border: @borde;
+
+    & + .fila-objeto { border-top-width: 0; }
+  }
+
+  .fila {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 6px 10px;
+  }
+
+  .nombre {
+    flex: 1;
+    min-width: 0;
+    justify-content: flex-start;
+    text-align: left;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.1;
+
+    &:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+  }
+
+  .descripcion { display: none; padding: 0 12px 10px; }
+  .abierto > .descripcion { display: block; }
+
+  .descripcion :is(p, ul, ol) + :is(p, ul, ol) { margin-top: 6px; }
+
+  .usos { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px; max-width: 60%; }
+
+  .controles {
+    display: flex;
+    justify-content: flex-end;
+    gap: 2px;
+
+    button { width: 26px; height: 30px; display: grid; place-items: center; font-size: 16px; }
+    button:hover:not(:disabled) { background: var(--flota); }
+  }
+
+  .weapon-header,
+  .weapon-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) repeat(3, 82px) 82px;
+    align-items: center;
+  }
+
+  .weapon-header {
+    padding: 0 13px 5px;
+    font: 400 16px/1 @titular;
+
+    span:not(:first-child) { text-align: center; padding-left: 20px; }
+  }
+
+  .weapon-row { padding: 5px 10px; }
+
+  .dado {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 2px;
+    padding-right: 3px;
+  }
+
+  .rollable, .sin-valor {
+    width: 58px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    font: 400 20px/1 @titular;
+  }
+
+  .rollable {
+    background: var(--tinta);
+    color: var(--flota);
+    clip-path: var(--corte);
+
+    &:hover:not(:disabled) { background: var(--carne); color: var(--tinta); }
+    &:focus-visible { outline: 3px solid var(--hueso); outline-offset: -6px; }
+  }
+
+  .sin-valor { color: #595959; }
+
+  .upgrade-icon {
+    width: 20px;
+    height: 36px;
+    background: url('assets/img/Upgrade.png') center / 16px 16px no-repeat;
+
+    &:hover:not(:disabled) { background-color: var(--carne); }
+    &:disabled { opacity: .25; }
+  }
+}

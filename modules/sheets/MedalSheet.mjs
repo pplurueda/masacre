@@ -1,49 +1,31 @@
-import {masacre} from "../config.js"
+import { MasacreSheetMixin } from "./MasacreSheetMixin.mjs";
 
-export class MedalSheet extends foundry.appv1.sheets.ItemSheet {
+const RUTA = "systems/masacre/templates";
 
-    constructor(actor, options) {
+export class MedalSheet extends MasacreSheetMixin(foundry.applications.sheets.ItemSheetV2) {
 
-        super(actor, options);
-    }
+    static DEFAULT_OPTIONS = {
+        classes: ["medalSheet"],
+        position: { width: 700, height: 650 },
+        actions: { cambiarBarras: this.prototype._alCambiarBarras }
+    };
 
-    static get defaultOptions() {
-        return foundry.utils.mergeObject(super.defaultOptions, {
-            classes: ["masacre", "sheet", "medalSheet"],
-            width: 700,
-            height: 650
+    static PARTS = {
+        cabecera: { template: `${RUTA}/partials/sheet-header.hbs` },
+        cuerpo: { template: `${RUTA}/sheets/items/medalSheet.hbs`, scrollable: [""] }
+    };
+
+    async _prepareContext(options) {
+        const context = await super._prepareContext(options);
+        const { system } = this.document;
+        return Object.assign(context, {
+            ilustracion: "medalla",
+            descripcion: await this._enriquecer(system.description)
         });
     }
 
-    get template() {
-        return `systems/masacre/templates/sheets/items/medalSheet.hbs`;
-    }
-
-    activateListeners(html) {
-        super.activateListeners(html);
-
-        html.find('[data-action="cycle-bars"]').click(this._onCycleBars.bind(this));
-    }
-
-    async getData(options = {}) {
-        const data = await super.getData(options);
-
-        data.config = CONFIG.masacre;
-
-        return data;
-    }
-
-    async _onCycleBars(event) {
-        event.preventDefault();
-
-        const element = event.currentTarget;
-        const direction = element.dataset.direction;
-        const currentBars = this.item.system.bars ?? 0;
-
-        const newBars = direction === "up"
-            ? currentBars + 1
-            : Math.max(0, currentBars - 1);
-
-        await this.item.update({ "system.bars": newBars });
+    async _alCambiarBarras(event, target) {
+        const cambio = target.dataset.direction === "up" ? 1 : -1;
+        await this.document.update({ "system.bars": Math.max(0, (this.document.system.bars ?? 0) + cambio) });
     }
 }

@@ -1,5 +1,5 @@
 {
-    "masacre":{
+    "masacre": {
         "general": {
             "threeSixteen": "Tres Dieciséis",
             "name": "Nombre",
@@ -7,9 +7,13 @@
             "delete": "Eliminar",
             "info": "Información",
             "current": "Actual",
-            "total": "Total"
+            "total": "Total",
+            "cancel": "Cancelar",
+            "expand": "Mostrar u ocultar descripción",
+            "changeImage": "Cambiar imagen",
+            "lower": "Bajar",
+            "raise": "Subir"
         },
-
         "character": {
             "rank": "Rango",
             "reputation": "Reputación",
@@ -55,7 +59,6 @@
             "historySurvivedMissions": "Misiones Sobrevividas",
             "historyInjuriesSuffered": "Heridas Sufridas"
         },
-
         "alien": {
             "title": "Alienígena",
             "alienSkillAcronym": "HA",
@@ -66,7 +69,6 @@
             "description": "Descripción",
             "abilities": "Habilidades Especiales"
         },
-
         "rank": {
             "title": "Rango",
             "value": "Valor del Rango",
@@ -83,7 +85,6 @@
             "resources": "Recursos",
             "resourcesPlaceholder": "Recursos asociados al rango..."
         },
-
         "weapon": {
             "title": "Arma",
             "stats": "Estadísticas",
@@ -98,7 +99,6 @@
             "maximum": "Máximo",
             "upgrade": "Mejorar"
         },
-
         "resource": {
             "title": "Recurso",
             "description": "Descripción",
@@ -106,27 +106,23 @@
             "uses": "Usos",
             "usesAbbr": "U"
         },
-
         "equipment": {
             "title": "Equipo",
             "description": "Descripción"
         },
-
         "medal": {
             "title": "Medalla",
             "description": "Descripción",
             "bars": "Barras"
         },
-
         "alienHability": {
             "title": "Habilidad Especial",
             "description": "Descripción"
         },
-
         "dialog": {
-            "chooseStat": "Selecciona una habilidad"
+            "deleteTitle": "Eliminar: {type}",
+            "deleteText": "Vas a eliminar «{item}» de {actor}. No se puede deshacer."
         },
-
         "roll": {
             "casualties": "Tirada de Bajas",
             "hability": "Tirada de",
@@ -136,7 +132,32 @@
             "range": "Rango",
             "formula": "Tirada",
             "result": "Resultado",
-            "addCasualties": "Añadir bajas al contador"
+            "addCasualties": "Añadir bajas al contador",
+            "success": "¡Toma ya!",
+            "failure": "La has cagado",
+            "casualtiesAdded": "Bajas añadidas"
+        },
+        "notice": {
+            "casualtiesAdded": "Bajas añadidas. En esta misión llevas {mission}.",
+            "actorNotFound": "No encuentro a ese personaje. Puede que lo hayan borrado.",
+            "noPermission": "No puedes cambiar las bajas de ese personaje.",
+            "noEquipment": "No hay objetos de equipo en el mundo.",
+            "equipmentUpdated": "Objetos de equipo actualizados."
+        }
+    },
+    "TYPES": {
+        "Actor": {
+            "character": "Personaje",
+            "alien": "Alienígena"
+        },
+        "Item": {
+            "weapon": "Arma",
+            "rank": "Rango",
+            "flashback": "Flashback",
+            "alienHability": "Habilidad alienígena",
+            "equipment": "Equipo",
+            "resource": "Recurso",
+            "medal": "Medalla"
         }
     }
 }

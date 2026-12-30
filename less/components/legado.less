@@ -1,0 +1,18 @@
+//main: ../masacre.less
+
+// Mensajes de chat creados antes del rediseño: su HTML quedó guardado en el mundo.
+.chat-message .masacre:is(.item-info, .roll-hability-result, .roll-casualties-result) {
+  padding: 10px 12px;
+  background: var(--hueso);
+  color: var(--tinta);
+  border: @borde;
+  font: 500 15px/1.35 @texto;
+
+  :is(.roll-header, .item-info-header) { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+  :is(.actor-portrait, .item-portrait, .weapon-icon, .add-casualties-btn) { flex: none; width: 42px; height: 42px; object-fit: cover; border: 0; }
+  h2 { flex: 1; margin: 0; border: 0; font: 400 20px/1.05 @titular; color: inherit; }
+  :is(.roll-detail-row, .item-info-row, .roll-result) { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .result-value { font: 400 34px/1 @titular; }
+  .add-casualties-btn { object-fit: contain; cursor: pointer; }
+  .add-casualties-btn.agotado { opacity: .3; cursor: default; }
+}

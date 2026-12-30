@@ -1,22 +1,10 @@
 <div class="stat-box">
-    <div class="stat-label">
-        <span class="stat-abbr rollable"  data-type="hability" data-stat="combatSkill" data-description={{localize "masacre.character.combatSkillAcronym"}} data-value="{{actor.system.combatSkill}}">{{localize "masacre.character.combatSkillAcronym"}}</span>
-        <span class="stat-desc">{{toUpperCase (localize "masacre.character.combatSkill")}}</span>
-    </div>
-    <div class="stat-main-row">
-        <div class="stat-square">
-            <input name="system.combatSkill" type="number" value="{{actor.system.combatSkill}}" min="0"/>
-        </div>
-    </div>
+    <button type="button" class="stat-abbr" data-action="tirar" data-type="hability" data-stat="combatSkill" data-description="{{localize 'masacre.character.combatSkillAcronym'}}" data-value="{{system.combatSkill}}" aria-label="{{localize 'masacre.roll.hability'}} {{localize 'masacre.character.combatSkill'}}">{{localize "masacre.character.combatSkillAcronym"}}</button>
+    <input id="{{rootId}}-combatSkill" name="system.combatSkill" type="number" min="0" step="1" value="{{system.combatSkill}}" aria-label="{{localize 'masacre.character.combatSkill'}}"/>
+    <span class="stat-desc">{{localize "masacre.character.combatSkill"}}</span>
 </div>
 <div class="stat-box">
-    <div class="stat-label">
-        <span class="stat-abbr rollable" data-type="hability" data-stat="nonCombatSkill" data-description={{localize "masacre.character.nonCombatSkillAcronym"}} data-value="{{actor.system.nonCombatSkill}}">{{localize "masacre.character.nonCombatSkillAcronym"}}</span>
-        <span class="stat-desc">{{toUpperCase (localize "masacre.character.nonCombatSkill")}}</span>
-    </div>
-    <div class="stat-main-row">
-        <div class="stat-square">
-            <input name="system.nonCombatSkill" type="number" value="{{actor.system.nonCombatSkill}}" min="0"/>
-        </div>
-    </div>
+    <button type="button" class="stat-abbr" data-action="tirar" data-type="hability" data-stat="nonCombatSkill" data-description="{{localize 'masacre.character.nonCombatSkillAcronym'}}" data-value="{{system.nonCombatSkill}}" aria-label="{{localize 'masacre.roll.hability'}} {{localize 'masacre.character.nonCombatSkill'}}">{{localize "masacre.character.nonCombatSkillAcronym"}}</button>
+    <input id="{{rootId}}-nonCombatSkill" name="system.nonCombatSkill" type="number" min="0" step="1" value="{{system.nonCombatSkill}}" aria-label="{{localize 'masacre.character.nonCombatSkill'}}"/>
+    <span class="stat-desc">{{localize "masacre.character.nonCombatSkill"}}</span>
 </div>

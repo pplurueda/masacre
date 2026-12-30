@@ -1,29 +1,25 @@
-import {masacre} from "../config.js"
+import { MasacreSheetMixin } from "./MasacreSheetMixin.mjs";
 
-export class EquipmentSheet extends foundry.appv1.sheets.ItemSheet {
+const RUTA = "systems/masacre/templates";
 
-    constructor(actor, options) {
+export class EquipmentSheet extends MasacreSheetMixin(foundry.applications.sheets.ItemSheetV2) {
 
-        super(actor, options);
-    }
+    static DEFAULT_OPTIONS = {
+        classes: ["equipmentSheet"],
+        position: { width: 850, height: 500 }
+    };
 
-    static get defaultOptions() {
-        return foundry.utils.mergeObject(super.defaultOptions, {
-            classes: ["masacre", "sheet", "equipmentSheet"],
-            width: 850,
-            height: 500
+    static PARTS = {
+        cabecera: { template: `${RUTA}/partials/sheet-header.hbs` },
+        cuerpo: { template: `${RUTA}/sheets/items/equipmentSheet.hbs`, scrollable: [""] }
+    };
+
+    async _prepareContext(options) {
+        const context = await super._prepareContext(options);
+        const { system } = this.document;
+        return Object.assign(context, {
+            ilustracion: "equipo",
+            descripcion: await this._enriquecer(system.description)
         });
-    }
-
-    get template() {
-        return `systems/masacre/templates/sheets/items/equipmentSheet.hbs`;
-    } 
-
-    async getData(options = {}) {
-        const data = await super.getData(options);
-
-        data.config = CONFIG.masacre;
-        
-        return data;
     }
 }

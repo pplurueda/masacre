@@ -1,0 +1,106 @@
+//main: ../masacre.less
+
+.masacre .main-content {
+  display: grid;
+  padding: 40px 28px 34px;
+  gap: 26px;
+
+  > .column { min-width: 0; display: flex; flex-direction: column; gap: 20px; }
+}
+
+.masacre.characterSheet {
+  .main-content { grid-template-columns: minmax(0, 1.32fr) 206px minmax(0, 1.1fr); }
+
+  .center-column {
+    margin: -40px 0 -34px;
+    padding: 0 14px;
+    background: var(--tinta);
+    justify-content: space-between;
+  }
+
+  .stats-fijas {
+    position: sticky;
+    top: -40px; // compensa el relleno superior del cuerpo
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding: 46px 0 20px;
+    background: var(--tinta);
+  }
+
+  .lomo {
+    height: 560px;
+    margin: 0 -14px;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+
+    b {
+      font: 400 235px/.8 @titular;
+      writing-mode: vertical-rl;
+      color: transparent;
+      background: radial-gradient(var(--flota) 2.3px, transparent 2.7px) 0 0 / 8px 8px;
+      background-clip: text;
+    }
+  }
+
+  .flashbacks-title { margin-bottom: -6px; text-align: right; font: 400 40px/1 @titular; }
+
+  .flashback-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 45px;
+    padding: 4px 8px;
+    background: var(--hueso);
+    border: @borde;
+
+    & + .flashback-item { border-top-width: 0; }
+
+    input, .flashback-fixed-text { flex: 1; height: 32px; font-size: 17px; font-weight: 600; line-height: 32px; }
+
+    &[data-state="0"] { background: repeating-linear-gradient(135deg, var(--hueso) 0 5px, var(--hueso-sombra) 5px 8px); }
+    &[data-state="1"] .tri-state-toggle { background: linear-gradient(to top right, var(--tinta) 50%, var(--flota) 51%); }
+
+    &[data-state="2"] {
+      background: var(--tinta);
+      color: var(--hueso);
+
+      .tri-state-toggle { background: var(--carne); border-color: var(--carne); }
+      .tri-state-toggle:focus-visible { outline-color: var(--hueso); }
+      input, .flashback-fixed-text { text-decoration: line-through 3px var(--carne); }
+    }
+  }
+
+  .tri-state-toggle { flex: none; width: 28px; height: 28px; background: var(--hueso); border: @borde; }
+
+  .rank-details {
+    .rank-name { font: 400 24px/1.1 @titular; }
+    h4 { margin-top: 8px; font-weight: 700; }
+    .cita { margin: 8px 0; }
+  }
+}
+
+@container (max-width: 980px) {
+  .masacre.characterSheet {
+    .main-content { grid-template-columns: minmax(0, 1fr); padding-top: 0; }
+
+    .center-column { display: contents; }
+    .lomo { display: none; }
+
+    .stats-fijas {
+      order: -1;
+      top: 0;
+      flex-direction: row;
+      justify-content: center;
+      gap: 40px;
+      margin: 0 -28px;
+      padding: 28px 28px 10px;
+    }
+
+    .stat-box { display: grid; grid-template-columns: auto 90px; align-items: center; column-gap: 10px; }
+    .stat-box input { height: 66px; font-size: 66px; }
+    .stat-desc { grid-column: 1 / -1; }
+  }
+}

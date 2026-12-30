@@ -1,74 +1,42 @@
-import {masacre} from "../config.js"
-import {WEAPON_STAT_VALUES} from "../documents/dataModels/WeaponDataModel.mjs"
+import { MasacreSheetMixin } from "./MasacreSheetMixin.mjs";
+import { WEAPON_STAT_VALUES } from "../documents/dataModels/WeaponDataModel.mjs";
 
-export class WeaponSheet extends foundry.appv1.sheets.ItemSheet {
+const RUTA = "systems/masacre/templates";
 
-    constructor(actor, options) {
+export class WeaponSheet extends MasacreSheetMixin(foundry.applications.sheets.ItemSheetV2) {
 
-        super(actor, options);
+    static DEFAULT_OPTIONS = {
+        classes: ["weaponSheet"],
+        position: { width: 750, height: 750 },
+        actions: { cambiarValor: this.prototype._alCambiarValor }
+    };
 
-        //Hooks.on("createItem", this._itemCreado);
-    }
+    static PARTS = {
+        cabecera: { template: `${RUTA}/partials/sheet-header.hbs` },
+        cuerpo: { template: `${RUTA}/sheets/items/weaponSheet.hbs`, scrollable: [""] }
+    };
 
-    static get defaultOptions() {
-        return foundry.utils.mergeObject(super.defaultOptions, {
-            classes: ["masacre", "sheet", "weaponSheet"],
-            width: 750,
-            height: 750
+    async _prepareContext(options) {
+        const context = await super._prepareContext(options);
+        const { system } = this.document;
+        return Object.assign(context, {
+            ilustracion: "arma",
+            distancias: ["cc", "cd", "ld"].map(stat => ({
+                stat,
+                etiqueta: `masacre.weapon.${stat}`,
+                nombre: `masacre.weapon.${stat}Full`,
+                valor: system[stat] || "-",
+                maximo: system[`${stat}max`]
+            })),
+            descripcion: await this._enriquecer(system.description)
         });
     }
 
-    get template() {
-        return `systems/masacre/templates/sheets/items/weaponSheet.hbs`;
-    } 
-
-    activateListeners(html) {
-        super.activateListeners(html);
-
-        html.find('[data-action="cycle-stat"]').click(this._onCycleStat.bind(this));
-    }
-
-    async getData(options = {}) {
-        const data = await super.getData(options);
-
-        data.config = CONFIG.masacre;
-        
-        return data;
-    }
-
-    async _onCycleStat(event) {
-        event.preventDefault();
-
-        const element = event.currentTarget;
-        const stat = element.dataset.stat;
-        const direction = element.dataset.direction;
-
-        const currentValue = this.item.system[stat] || "-";
-        
-        let currentIndex = WEAPON_STAT_VALUES.indexOf(currentValue);
-        
-        if (currentIndex === -1) {
-            currentIndex = 0;
-        }
-
-        let newIndex;
-        if (direction === "up") {
-            newIndex = (currentIndex + 1) % WEAPON_STAT_VALUES.length;
-        } else {
-            newIndex = (currentIndex - 1 + WEAPON_STAT_VALUES.length) % WEAPON_STAT_VALUES.length;
-        }
-
-        const newValue = WEAPON_STAT_VALUES[newIndex];
-
-        console.log({
-            stat,
-            direction,
-            currentValue,
-            currentIndex,
-            newIndex,
-            newValue
-        });
-
-        await this.item.update({ [`system.${stat}`]: newValue });
+    async _alCambiarValor(event, target) {
+        const { stat, direction } = target.dataset;
+        const total = WEAPON_STAT_VALUES.length;
+        const indice = Math.max(0, WEAPON_STAT_VALUES.indexOf(this.document.system[stat] || "-"));
+        const nuevo = (indice + (direction === "up" ? 1 : total - 1)) % total;
+        await this.document.update({ [`system.${stat}`]: WEAPON_STAT_VALUES[nuevo] });
     }
 }

@@ -1,0 +1,67 @@
+//main: ../masacre.less
+
+.masacre {
+  .item-content {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 40px 28px 30px;
+  }
+
+  .item-description { flex: 1 0 auto; display: flex; flex-direction: column; }
+  .item-description .editor-texto { flex: 1; }
+
+  .stats-table {
+    width: 100%;
+    margin: 0;
+    border: 0;
+    border-collapse: collapse;
+    background: none;
+
+    :is(thead, tbody, tr) { background: none; border: 0; color: var(--tinta); }
+    :is(th, td) { padding: 5px 6px; text-align: center; color: inherit; background: none; }
+    thead th { font: 400 27px/1 @titular; vertical-align: bottom; }
+    thead small { display: block; font: 600 15px/1.2 @texto; }
+    tbody th { width: 120px; text-align: left; font: 400 21px @titular; }
+  }
+
+  .stat-max-label {
+    display: grid;
+    place-items: center;
+    height: 52px;
+    background: var(--tinta);
+    color: var(--flota);
+    clip-path: var(--corte);
+    font: 400 27px @titular;
+  }
+
+  .medal-bars__fila {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 22px;
+
+    .stat-value-selector { width: 220px; }
+    .barra { width: 22px; height: 52px; margin-right: 10px; }
+  }
+
+  .rank-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    .section-title { margin-bottom: 0; }
+    .etiqueta { display: block; margin-bottom: 4px; font-size: 16px; font-weight: 700; }
+    .editor-texto { min-height: 72px; font-size: 15px; }
+    .editor-texto.cita { font-size: 25px; }
+
+    input {
+      width: 100%;
+      height: 38px;
+      padding: 0 10px;
+      background: var(--hueso);
+      border: @borde;
+      font-weight: 600;
+    }
+  }
+}

@@ -1,103 +1,39 @@
-<form class="{{cssClass}}">
-    <header class="sheet-header">
-        <img class="item-portrait" src="{{item.img}}" data-edit="img" title="{{item.name}}"/>
-        <input class="header-name" name="name" type="text" value="{{item.name}}" placeholder="{{localize 'masacre.general.name'}}"/>
-    </header>
-
-    <main class="weapon-content">
-
-        <section class="weapon-stats">
-            <h3 class="section-title">{{toUpperCase (localize "masacre.weapon.stats")}}</h3>
-            <table class="stats-table">
+<main class="sheet-body item-content">
+    <section class="weapon-stats">
+        <h3 class="section-title">{{toUpperCase (localize "masacre.weapon.stats")}}</h3>
+        <table class="stats-table">
+            <thead>
                 <tr>
-                    <th></th>
-                    <th>
-                        <div class="stat-label">
-                            <span class="stat-abbr">{{localize "masacre.weapon.cc"}}</span>
-                            <span class="stat-desc">{{localize "masacre.weapon.ccFull"}}</span>
+                    <td></td>
+                    {{#each distancias as |distancia|}}
+                    <th scope="col">{{localize distancia.etiqueta}}<small>{{localize distancia.nombre}}</small></th>
+                    {{/each}}
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <th scope="row">{{localize "masacre.weapon.initial"}}</th>
+                    {{#each distancias as |distancia|}}
+                    <td>
+                        <div class="stat-value-selector">
+                            <button type="button" data-action="cambiarValor" data-stat="{{distancia.stat}}" data-direction="down" title="{{localize 'masacre.general.lower'}}" aria-label="{{localize 'masacre.general.lower'}}: {{localize distancia.nombre}}"><i class="fa-solid fa-caret-down" inert></i></button>
+                            <input name="system.{{distancia.stat}}" type="text" value="{{distancia.valor}}" aria-label="{{localize distancia.nombre}}" readonly/>
+                            <button type="button" data-action="cambiarValor" data-stat="{{distancia.stat}}" data-direction="up" title="{{localize 'masacre.general.raise'}}" aria-label="{{localize 'masacre.general.raise'}}: {{localize distancia.nombre}}"><i class="fa-solid fa-caret-up" inert></i></button>
                         </div>
-                    </th>
-                    <th>
-                        <div class="stat-label">
-                            <span class="stat-abbr">{{localize "masacre.weapon.cd"}}</span>
-                            <span class="stat-desc">{{localize "masacre.weapon.cdFull"}}</span>
-                        </div>
-                    </th>
-                    <th>
-                        <div class="stat-label">
-                            <span class="stat-abbr">{{localize "masacre.weapon.ld"}}</span>
-                            <span class="stat-desc">{{localize "masacre.weapon.ldFull"}}</span>
-                        </div>
-                    </th>
+                    </td>
+                    {{/each}}
                 </tr>
                 <tr>
-                    <td class="stat-row-header">{{localize "masacre.weapon.initial"}}</td>
-                    <td>
-                        <div class="stat-square">
-                            <div class="stat-value-selector">
-                                <a class="stat-arrow stat-arrow-up" data-action="cycle-stat" data-stat="cc" data-direction="up">
-                                    <i class="fas fa-chevron-up"></i>
-                                </a>
-                                <input name="system.cc" type="text" value="{{item.system.cc}}" readonly/>
-                                <a class="stat-arrow stat-arrow-down" data-action="cycle-stat" data-stat="cc" data-direction="down">
-                                    <i class="fas fa-chevron-down"></i>
-                                </a>
-                            </div>
-                        </div>
-                    </td>
-                    <td>
-                        <div class="stat-square">
-                            <div class="stat-value-selector">
-                                <a class="stat-arrow stat-arrow-up" data-action="cycle-stat" data-stat="cd" data-direction="up">
-                                    <i class="fas fa-chevron-up"></i>
-                                </a>
-                                <input name="system.cd" type="text" value="{{item.system.cd}}" readonly/>
-                                <a class="stat-arrow stat-arrow-down" data-action="cycle-stat" data-stat="cd" data-direction="down">
-                                    <i class="fas fa-chevron-down"></i>
-                                </a>
-                            </div>
-                        </div>
-                    </td>
-                    <td>
-                        <div class="stat-square">
-                            <div class="stat-value-selector">
-                                <a class="stat-arrow stat-arrow-up" data-action="cycle-stat" data-stat="ld" data-direction="up">
-                                    <i class="fas fa-chevron-up"></i>
-                                </a>
-                                <input name="system.ld" type="text" value="{{item.system.ld}}" readonly/>
-                                <a class="stat-arrow stat-arrow-down" data-action="cycle-stat" data-stat="ld" data-direction="down">
-                                    <i class="fas fa-chevron-down"></i>
-                                </a>
-                            </div>
-                        </div>
-                    </td>
+                    <th scope="row">{{localize "masacre.weapon.maximum"}}</th>
+                    {{#each distancias as |distancia|}}
+                    <td><span class="stat-max-label">{{distancia.maximo}}</span></td>
+                    {{/each}}
                 </tr>
-                <tr>
-                    <td class="stat-row-header">{{localize "masacre.weapon.maximum"}}</td>
-                    <td>
-                        <div class="stat-square">
-                            <span class="stat-max-label">{{item.system.ccmax}}</span>
-                        </div>
-                    </td>
-                    <td>
-                        <div class="stat-square">
-                            <span class="stat-max-label">{{item.system.cdmax}}</span>
-                        </div>
-                    </td>
-                    <td>
-                        <div class="stat-square">
-                            <span class="stat-max-label">{{item.system.ldmax}}</span>
-                        </div>
-                    </td>
-                </tr>
-            </table>
-        </section>
-
-        <section class="weapon-description">
-            <h3 class="section-title">{{toUpperCase (localize "masacre.weapon.description")}}</h3>
-            <div class="editor-container">
-                {{editor item.system.description target="system.description" button=true owner=owner editable=editable}}
-            </div>
-        </section>
-    </main>
-</form>
+            </tbody>
+        </table>
+    </section>
+    <section class="item-description">
+        <h3 class="section-title">{{toUpperCase (localize "masacre.weapon.description")}}</h3>
+        {{> "systems/masacre/templates/partials/rich-text.hbs" name="system.description" value=system.description html=descripcion}}
+    </section>
+</main>

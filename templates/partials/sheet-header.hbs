@@ -1,0 +1,8 @@
+<header class="sheet-header sheet-header--{{ilustracion}}">
+    <img class="portrait" src="{{document.img}}" data-edit="img" data-action="editImage" title="{{localize 'masacre.general.changeImage'}}" alt="{{document.name}}"/>
+    <div class="header-text">
+        {{#if rango}}<span class="header-rank">{{rango.name}}</span>{{/if}}
+        <input class="header-name" name="name" type="text" value="{{document.name}}" placeholder="{{localize 'masacre.general.name'}}" aria-label="{{localize 'masacre.general.name'}}" autocomplete="off"/>
+    </div>
+    <img class="header-art" src="systems/masacre/assets/img/cabeceras/cab-{{ilustracion}}.png" alt=""/>
+</header>

@@ -1,0 +1,133 @@
+//main: ../masacre.less
+
+.masacre-tarjeta {
+  .trama();
+  width: 100%;
+  font: 500 15px/1.35 @texto;
+  color: var(--tinta);
+  text-shadow: none;
+  overflow: hidden;
+
+  *, *::before, *::after { box-sizing: border-box; }
+  p { margin: 0; }
+  p + p { margin-top: 6px; }
+
+  .tarjeta-cabecera {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px 13px;
+    background: var(--tinta);
+    color: var(--hueso);
+    clip-path: polygon(0 0, 100% 0, 100% 84%, 62% 95%, 30% 86%, 0 100%);
+
+    img {
+      flex: none;
+      width: 46px;
+      height: 46px;
+      object-fit: cover;
+      border: 0;
+      border-radius: 0;
+      background: var(--fondo);
+    }
+
+    h2 {
+      flex: 1;
+      min-width: 0;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      font: 400 21px/1.05 @titular;
+      color: inherit;
+      text-shadow: none;
+      overflow-wrap: anywhere;
+    }
+  }
+
+  .tarjeta-cuerpo {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 4px 12px 12px;
+  }
+
+  .dato {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 16px;
+    font-weight: 600;
+
+    b { font: 400 19px/1.1 @titular; text-align: right; }
+  }
+
+  .resultado {
+    position: relative;
+    display: grid;
+    place-items: center;
+    height: 172px;
+    margin-top: -4px;
+  }
+
+  .estallido {
+    width: 226px;
+    height: 172px;
+    background: var(--tinta);
+    color: var(--fondo);
+  }
+
+  .cifra { font: 400 82px/1 @titular; }
+  .cifra--larga { font-size: 62px; }
+
+  .veredicto {
+    position: absolute;
+    bottom: 8px;
+    padding: 3px 14px 5px;
+    background: var(--hueso);
+    color: var(--tinta);
+    font: 400 33px/1 @brocha;
+    transform: rotate(-4deg);
+  }
+
+  &:has(.veredicto) .cifra { margin-top: -14px; }
+
+  .add-casualties-btn {
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    padding: 12px 16px 13px;
+    border: 0;
+    border-radius: 0;
+    background: var(--tinta);
+    color: var(--hueso);
+    font: 400 20px/1 @titular;
+    text-align: center;
+    clip-path: var(--corte);
+    cursor: pointer;
+
+    &:hover:not(:disabled) { background: var(--hueso); color: var(--tinta); }
+    &:focus-visible { outline: 3px solid var(--hueso); outline-offset: -7px; }
+    &:disabled { background: none; color: var(--tinta); opacity: 1; cursor: default; }
+  }
+}
+
+.masacre-tarjeta--fallo {
+  background: var(--tinta);
+  color: var(--hueso);
+
+  .tarjeta-cabecera { background: var(--hueso); color: var(--tinta); }
+  .cifra { color: #8f8f8f; }
+}
+
+@keyframes masacre-golpe {
+  0% { transform: scale(1.7) rotate(-9deg); }
+  60% { transform: scale(.94) rotate(2deg); }
+  100% { transform: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .masacre-tarjeta.es-nueva .estallido,
+  .masacre-tarjeta.es-nueva .resultado > .cifra {
+    animation: masacre-golpe .32s cubic-bezier(.2, .9, .3, 1) both;
+  }
+}

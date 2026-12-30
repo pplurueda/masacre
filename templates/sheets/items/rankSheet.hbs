@@ -1,55 +1,29 @@
-<form class="{{cssClass}}">
-    <header class="sheet-header">
-        <img class="item-portrait" src="{{item.img}}" data-edit="img" title="{{item.name}}"/>
-        <input class="header-name" name="name" type="text" value="{{item.name}}" placeholder="{{localize 'masacre.general.name'}}"/>
-    </header>
-
-    <main class="rank-content">
-        <section class="rank-value">
-            <div class="stat-box">
-                <div class="stat-label">
-                    <span class="stat-abbr">{{localize "masacre.rank.valueAbbr"}}</span>
-                    <span class="stat-desc">{{localize "masacre.rank.value"}}</span>
-                </div>
-                <div class="stat-square">
-                    <input name="system.value" type="number" value="{{item.system.value}}" min="1"/>
-                </div>
-            </div>
-        </section>
-
-        <section class="rank-details">
-            <h3 class="section-title">{{toUpperCase (localize "masacre.rank.details")}}</h3>
-            
-            <div class="field">
-                <label>{{localize "masacre.rank.description"}}</label>
-                <div class="editor-container">
-                    {{editor system.description target="system.description" button=true owner=owner editable=editable}}
-                </div>
-            </div>
-
-            <div class="field">
-                <label>{{localize "masacre.rank.quote"}}</label>
-                <div class="editor-container">
-                    {{editor system.quote target="system.quote" button=true owner=owner editable=editable}}
-                </div>
-            </div>
-
-            <div class="field">
-                <label>{{localize "masacre.rank.responsibility"}}</label>
-                <div class="editor-container">
-                    {{editor system.responsibility target="system.responsibility" button=true owner=owner editable=editable}}
-                </div>
-            </div>
-
-            <div class="field">
-                <label>{{localize "masacre.rank.equipment"}}</label>
-                <input name="system.equipment" type="text" value="{{item.system.equipment}}" placeholder="{{localize 'masacre.rank.equipment'}}"/>
-            </div>            
-
-            <div class="field">
-                <label>{{localize "masacre.rank.resources"}}</label>
-                <input name="system.resources" type="text" value="{{item.system.resources}}" placeholder="{{localize 'masacre.rank.resources'}}"/>
-            </div>
-        </section>
-    </main>
-</form>
+<main class="sheet-body item-content">
+    <section class="valor-grande">
+        <input id="{{rootId}}-value" name="system.value" type="number" min="0" step="1" value="{{system.value}}"/>
+        <label for="{{rootId}}-value">{{localize "masacre.rank.valueAbbr"}}<small>{{localize "masacre.rank.value"}}</small></label>
+    </section>
+    <section class="rank-fields">
+        <h3 class="section-title">{{toUpperCase (localize "masacre.rank.details")}}</h3>
+        <div class="campo">
+            <span class="etiqueta">{{localize "masacre.rank.description"}}</span>
+            {{> "systems/masacre/templates/partials/rich-text.hbs" name="system.description" value=system.description html=descripcion}}
+        </div>
+        <div class="campo">
+            <span class="etiqueta">{{localize "masacre.rank.quote"}}</span>
+            {{> "systems/masacre/templates/partials/rich-text.hbs" name="system.quote" value=system.quote html=cita clase="cita"}}
+        </div>
+        <div class="campo">
+            <span class="etiqueta">{{localize "masacre.rank.responsibility"}}</span>
+            {{> "systems/masacre/templates/partials/rich-text.hbs" name="system.responsibility" value=system.responsibility html=responsabilidad}}
+        </div>
+        <div class="campo">
+            <label class="etiqueta" for="{{rootId}}-equipment">{{localize "masacre.rank.equipment"}}</label>
+            <input id="{{rootId}}-equipment" name="system.equipment" type="text" value="{{system.equipment}}" placeholder="{{localize 'masacre.rank.equipmentPlaceholder'}}"/>
+        </div>
+        <div class="campo">
+            <label class="etiqueta" for="{{rootId}}-resources">{{localize "masacre.rank.resources"}}</label>
+            <input id="{{rootId}}-resources" name="system.resources" type="text" value="{{system.resources}}" placeholder="{{localize 'masacre.rank.resourcesPlaceholder'}}"/>
+        </div>
+    </section>
+</main>

@@ -1,0 +1,12 @@
+<ul class="flashback-list">
+    {{#each recuerdos as |recuerdo|}}
+    <li class="flashback-item" data-state="{{recuerdo.state}}">
+        <button type="button" class="tri-state-toggle" data-action="cambiarFlashback" data-field="{{recuerdo.ruta}}.state" data-state="{{recuerdo.state}}" title="{{localize recuerdo.estado}}" aria-label="{{localize ../titulo}} {{recuerdo.numero}}: {{localize recuerdo.estado}}"></button>
+        {{#if recuerdo.fijo}}
+        <span class="flashback-fixed-text">{{localize "masacre.character.flashbackHateHome"}}</span>
+        {{else}}
+        <input type="text" name="{{recuerdo.ruta}}.description" value="{{recuerdo.description}}" aria-label="{{localize ../titulo}} {{recuerdo.numero}}" {{disabled recuerdo.bloqueado}}/>
+        {{/if}}
+    </li>
+    {{/each}}
+</ul>

@@ -1,13 +1,5 @@
-<section class="stats-section">
-    <div class="stat-box">
-        <div class="stat-label">
-            <span class="stat-abbr rollable" data-type="hability" data-stat="alienSkill" data-description={{localize "masacre.alien.alienSkillAcronym"}} data-value="{{actor.system.alienSkill}}">{{localize "masacre.alien.alienSkillAcronym"}}</span>
-            <span class="stat-desc">{{toUpperCase (localize "masacre.alien.alienSkill")}}</span>
-        </div>
-        <div class="stat-main-row">
-            <div class="stat-square">
-                <input name="system.alienSkill" type="number" value="{{actor.system.alienSkill}}" min="0"/>
-            </div>
-        </div>
-    </div>
-</section>
+<div class="stat-box">
+    <button type="button" class="stat-abbr" data-action="tirar" data-type="hability" data-stat="alienSkill" data-description="{{localize 'masacre.alien.alienSkillAcronym'}}" data-value="{{system.alienSkill}}" aria-label="{{localize 'masacre.roll.hability'}} {{localize 'masacre.alien.alienSkill'}}">{{localize "masacre.alien.alienSkillAcronym"}}</button>
+    <input id="{{rootId}}-alienSkill" name="system.alienSkill" type="number" min="0" step="1" value="{{system.alienSkill}}" aria-label="{{localize 'masacre.alien.alienSkill'}}"/>
+    <span class="stat-desc">{{localize "masacre.alien.alienSkill"}}</span>
+</div>

@@ -1,0 +1,7 @@
+<span class="controles">
+    <button type="button" data-action="infoObjeto" title="{{localize 'masacre.general.info'}}" aria-label="{{localize 'masacre.general.info'}}: {{fila.name}}"><i class="fa-solid fa-circle-info" inert></i></button>
+    {{#if @root.isGM}}
+    <button type="button" data-action="editarObjeto" title="{{localize 'masacre.general.edit'}}" aria-label="{{localize 'masacre.general.edit'}}: {{fila.name}}"><i class="fa-solid fa-pen" inert></i></button>
+    <button type="button" data-action="borrarObjeto" title="{{localize 'masacre.general.delete'}}" aria-label="{{localize 'masacre.general.delete'}}: {{fila.name}}"><i class="fa-solid fa-trash" inert></i></button>
+    {{/if}}
+</span>

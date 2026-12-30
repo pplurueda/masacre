@@ -1,53 +1,33 @@
 <section class="weapons">
     <h3 class="section-title">{{toUpperCase (localize "masacre.character.weapons")}}</h3>
-    <div class="weapon-list">
-        <div class="weapon-header">
-            <span class="weapon-col weapon-col-desc">{{localize "masacre.weapon.description"}}</span>
-            <span class="weapon-col weapon-col-stat">{{localize "masacre.weapon.cc"}}</span>
-            <span class="weapon-col weapon-col-stat">{{localize "masacre.weapon.cd"}}</span>
-            <span class="weapon-col weapon-col-stat">{{localize "masacre.weapon.ld"}}</span>
-            <span class="weapon-col weapon-col-controls"></span>
-        </div>
-        {{#each actor.system.weapons as |weapon|}}
-        <li class="weapon-item" data-item-id="{{weapon._id}}">
+    <div class="weapon-header" aria-hidden="true">
+        <span>{{localize "masacre.weapon.description"}}</span>
+        <span>{{localize "masacre.weapon.cc"}}</span>
+        <span>{{localize "masacre.weapon.cd"}}</span>
+        <span>{{localize "masacre.weapon.ld"}}</span>
+        <span></span>
+    </div>
+    <ul class="lista-objetos">
+        {{#each armas as |fila|}}
+        <li class="fila-objeto draggable{{#if fila.abierto}} abierto{{/if}}" data-item-id="{{fila.id}}">
             <div class="weapon-row">
-                <span class="weapon-col weapon-col-desc weapon-name-toggle" data-item-id="{{weapon._id}}">{{weapon.name}}</span>
-                <span class="weapon-col weapon-col-stat">
+                <button type="button" class="nombre" data-action="desplegar" aria-expanded="{{fila.abierto}}" title="{{localize 'masacre.general.expand'}}">{{fila.name}}</button>
+                {{#each fila.tiros as |tiro|}}
+                <span class="dado">
                     {{#if @root.isGM}}
-                    <img  class="upgrade-icon" src="systems/masacre/assets/img/Upgrade.png" data-type="weapon-upgrade-stat" data-id="{{weapon._id}}" data-stat="cc" title="{{localize 'masacre.weapon.upgrade'}}" />
+                    <button type="button" class="upgrade-icon" data-action="mejorarArma" data-stat="{{tiro.stat}}" title="{{localize 'masacre.weapon.upgrade'}}" aria-label="{{localize 'masacre.weapon.upgrade'}} {{localize tiro.etiqueta}}" {{#unless tiro.mejorable}}disabled{{/unless}}></button>
                     {{/if}}
-                    <span class="rollable" data-type="bajas" data-image="{{weapon.img}}" data-stat={{localize "masacre.weapon.cc"}} data-weapon="{{weapon.name}}" data-value="{{weapon.system.cc}}">{{weapon.system.cccurrent}}</span>
-                </span>
-                <span class="weapon-col weapon-col-stat">
-                    {{#if @root.isGM}}
-                    <img class="upgrade-icon" src="systems/masacre/assets/img/Upgrade.png" data-type="weapon-upgrade-stat" data-id="{{weapon._id}}" data-stat="cd" title="{{localize 'masacre.weapon.upgrade'}}" />
-                    {{/if}}
-                    <span class="rollable" data-type="bajas" data-image="{{weapon.img}}" data-stat={{localize "masacre.weapon.cd"}} data-weapon="{{weapon.name}}" data-value="{{weapon.system.cd}}">{{weapon.system.cdcurrent}}</span>
-                </span>
-                <span class="weapon-col weapon-col-stat">
-                    {{#if @root.isGM}}
-                    <img class="upgrade-icon" src="systems/masacre/assets/img/Upgrade.png" data-type="weapon-upgrade-stat" data-id="{{weapon._id}}" data-stat="ld" title="{{localize 'masacre.weapon.upgrade'}}" />
-                    {{/if}}
-                    <span class="rollable" data-type="bajas" data-image="{{weapon.img}}" data-stat={{localize "masacre.weapon.ld"}} data-weapon="{{weapon.name}}" data-value="{{weapon.system.ld}}">{{weapon.system.ldcurrent}}</span>
-                </span>
-                <span class="weapon-col weapon-col-controls">
-                    <a class="itemControl" data-action="info" title="{{localize 'masacre.general.info'}}">
-                        <i class="fas fa-info-circle"></i>
-                    </a>
-                    {{#if @root.isGM}}
-                    <a class="itemControl" data-action="edit" title="{{localize 'masacre.general.edit'}}">
-                        <i class="fas fa-edit"></i>
-                    </a>
-                    <a class="itemControl" data-action="delete" title="{{localize 'masacre.general.delete'}}">
-                        <i class="fas fa-trash"></i>
-                    </a>
+                    {{#if tiro.tirable}}
+                    <button type="button" class="rollable" data-action="tirar" data-type="bajas" data-image="{{fila.img}}" data-stat="{{localize tiro.etiqueta}}" data-weapon="{{fila.name}}" data-value="{{tiro.valor}}" aria-label="{{localize tiro.etiqueta}}: {{tiro.valor}}">{{tiro.valor}}</button>
+                    {{else}}
+                    <span class="sin-valor">{{tiro.valor}}</span>
                     {{/if}}
                 </span>
+                {{/each}}
+                {{> "systems/masacre/templates/partials/item-controls.hbs" fila=fila}}
             </div>
-            <div class="weapon-description" data-item-id="{{weapon._id}}" style="display: none;">
-                <p>{{{weapon.system.description}}}</p>
-            </div>
+            <div class="descripcion">{{{fila.descripcion}}}</div>
         </li>
         {{/each}}
-    </div>
+    </ul>
 </section>

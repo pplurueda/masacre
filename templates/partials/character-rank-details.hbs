@@ -1,15 +1,20 @@
 <section class="rank-details">
-    <h3 class="section-title-right">{{toUpperCase (localize "masacre.character.rank")}}</h3>
-    <div class="rank-details__content">
-        <p class="rank-details__name"><strong>{{actor.system.rank.name}}</strong></p>
-        
-        <h4 class="rank-details__label">{{localize "masacre.rank.description"}}</h4>
-        <p class="rank-details__description">{{{actor.system.rank.system.description}}}</p>
-        
-        <h4 class="rank-details__label">{{localize "masacre.rank.quote"}}</h4>
-        <p class="rank-details__quote"><em>{{{actor.system.rank.system.quote}}}</em></p>
-        
-        <h4 class="rank-details__label">{{localize "masacre.rank.responsibility"}}</h4>
-        <div class="rank-details__responsibility">{{{actor.system.rank.system.responsibility}}}</div>
+    <h3 class="section-title section-title-right">{{toUpperCase (localize "masacre.character.rank")}}</h3>
+    {{#if rango}}
+    <div class="caja">
+        <p class="rank-name">{{rango.name}}</p>
+        {{#if rangoTexto.description}}
+        <h4>{{localize "masacre.rank.description"}}</h4>
+        <div>{{{rangoTexto.description}}}</div>
+        {{/if}}
+        {{#if rangoTexto.quote}}
+        <h4>{{localize "masacre.rank.quote"}}</h4>
+        <div class="cita">{{{rangoTexto.quote}}}</div>
+        {{/if}}
+        {{#if rangoTexto.responsibility}}
+        <h4>{{localize "masacre.rank.responsibility"}}</h4>
+        <div>{{{rangoTexto.responsibility}}}</div>
+        {{/if}}
     </div>
+    {{/if}}
 </section>

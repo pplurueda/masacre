@@ -1,98 +1,26 @@
-import {masacre} from "../config.js"
-import {MasacreActorSheet } from "./MasacreActorSheet.mjs";
+import { MasacreSheetMixin } from "./MasacreSheetMixin.mjs";
 
-export class AlienSheet extends MasacreActorSheet {
+const RUTA = "systems/masacre/templates";
 
-    constructor(actor, options) {
+export class AlienSheet extends MasacreSheetMixin(foundry.applications.sheets.ActorSheetV2) {
 
-        super(actor, options);
+    static DEFAULT_OPTIONS = {
+        classes: ["alienSheet"],
+        position: { width: 950, height: 650 }
+    };
 
-        Hooks.on("createItem", this._itemCreated);
-    }
+    static PARTS = {
+        cabecera: { template: `${RUTA}/partials/sheet-header.hbs` },
+        cuerpo: { template: `${RUTA}/sheets/actors/alienSheet.hbs`, scrollable: [""] }
+    };
 
-    static get defaultOptions() {
-        return foundry.utils.mergeObject(super.defaultOptions, {
-            classes: ["masacre", "sheet", "alienSheet"],
-            width: 950,
-            height: 650
+    async _prepareContext(options) {
+        const context = await super._prepareContext(options);
+        const { system } = this.document;
+        return Object.assign(context, {
+            ilustracion: "alien",
+            habilidades: await this._filas(system.alienHabilities),
+            descripcion: await this._enriquecer(system.description)
         });
-    }
-
-    get template() {
-        return `systems/masacre/templates/sheets/actors/alienSheet.hbs`;
-    } 
-
-    activateListeners(html) {
-     
-        super.activateListeners(html);
-
-        html.find('.itemControl').click(this._onItemControl.bind(this));
-
-        html.find('.alien-hability-name-toggle').click(this._onAlienHabilityNameToggle.bind(this));
-    }
-
-    async getData(options = {}) {
-        
-        const data = await super.getData(options);
-        
-        return data;
-    }
-
-    async _onItemControl(event) {
-
-        event.preventDefault();
-
-        const owner = this.actor;
-        const a = event.currentTarget;
-        const li = a.closest("li");
-
-        const item = li.dataset.itemId ? owner.items.get(li.dataset.itemId) : null;
-
-        switch(a.dataset.action) {
-            case "info":
-                return this._showItemInfo(item);
-            case "edit":
-                return item.sheet.render(true);
-            case "delete":
-                return item.delete();
-        }
-    }
-
-    async _showItemInfo(item) {
-        if (!item) return;
-        
-        const template = "systems/masacre/templates/messages/alienHabilityInfo.hbs";
-        
-        const templateData = { item: item.toObject() };
-        const content = await foundry.applications.handlebars.renderTemplate(template, templateData);
-        
-        await foundry.documents.ChatMessage.create({
-            style: CONST.CHAT_MESSAGE_STYLES.OTHER,
-            speaker: {
-                actor: this.actor.id,
-                alias: this.actor.name
-            },
-            content: content
-        });
-    }
-
-    _onAlienHabilityNameToggle(event) {
-        event.preventDefault();
-        event.stopPropagation();
-
-        const element = event.currentTarget;
-        const itemId = element.dataset.itemId;
-        
-        const descriptionElement = this.element.find(`.alien-hability-description[data-item-id="${itemId}"]`);
-        
-        if (descriptionElement.length) {
-            const isVisible = descriptionElement.css('display') !== 'none';
-            descriptionElement.css('display', isVisible ? 'none' : 'block');
-        }
-    }
-
-    async _itemCreated(item, options, userId) {
-    
-        if(item.actor === undefined) return;
     }
 }

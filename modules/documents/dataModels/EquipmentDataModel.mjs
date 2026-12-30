@@ -3,8 +3,9 @@ const { BooleanField, HTMLField, NumberField, SchemaField, StringField } = found
 export class EquipmentDataModel extends foundry.abstract.TypeDataModel {
     static defineSchema() {
         return {
-            description: new StringField({ required: true, blank: true }),
+            description: new HTMLField({ required: true, blank: true }),
             uses: new NumberField({ required: true, initial:0, min: 0 }),
+            used: new NumberField({ required: true, integer: true, min: 0, initial: 0 }),
         }
       };
 }

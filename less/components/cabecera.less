@@ -1,0 +1,94 @@
+//main: ../masacre.less
+
+.masacre .sheet-header {
+  --ancho: 330px;
+  --encuadre: 50% 30%;
+  position: relative;
+  z-index: 2;
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  min-height: 156px;
+  padding: 18px calc(var(--ancho) + 24px) 26px 28px;
+  background: var(--tinta);
+  color: var(--hueso);
+  clip-path: polygon(0 0, 100% 0, 100% 88%, 83% 96%, 61% 89%, 40% 100%, 18% 91%, 0 98%);
+
+  // Imagen que elige el usuario
+  .portrait {
+    flex: none;
+    width: 112px;
+    height: 112px;
+    object-fit: cover;
+    background: var(--hueso);
+    clip-path: polygon(3% 5%, 97% 0, 100% 94%, 6% 100%);
+    cursor: pointer;
+  }
+
+  // Ilustración fija de cada tipo de hoja
+  .header-art {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: var(--ancho);
+    height: 156px;
+    object-fit: cover;
+    object-position: var(--encuadre);
+    clip-path: polygon(9% 0, 100% 0, 100% 100%, 2% 100%, 10% 71%, 0 44%, 7% 23%);
+    pointer-events: none;
+  }
+
+  .header-text {
+    position: relative;
+    z-index: 1;
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+
+  .header-rank {
+    font: 400 21px/1.15 @titular;
+    background: var(--flota);
+    color: var(--tinta);
+    padding: 3px 12px 4px;
+    transform: rotate(-1.5deg);
+  }
+
+  .header-name {
+    width: 100%;
+    height: 74px;
+    font: 400 40px/1.05 @brocha;
+    color: var(--hueso);
+  }
+}
+
+.masacre .sheet-header--personaje .header-name,
+.masacre .sheet-header--alien .header-name { font-size: 56px; }
+
+.masacre .sheet-header--alien { --ancho: 300px; --encuadre: 50% 45%; }
+.masacre .sheet-header--habilidad { --ancho: 290px; --encuadre: 50% 75%; }
+.masacre .sheet-header--equipo { --ancho: 290px; --encuadre: 50% 50%; }
+
+.masacre .sheet-header--arma { --ancho: 140px; }
+.masacre .sheet-header--recurso { --ancho: 200px; }
+.masacre .sheet-header--medalla { --ancho: 130px; }
+.masacre .sheet-header--rango { --ancho: 100px; }
+
+.masacre :is(.sheet-header--arma, .sheet-header--recurso, .sheet-header--medalla, .sheet-header--rango) .header-art {
+  top: 8px;
+  right: 26px;
+  height: 132px;
+  object-fit: contain;
+  clip-path: none;
+}
+
+@container (max-width: 700px) {
+  .masacre .sheet-header--personaje,
+  .masacre .sheet-header--alien,
+  .masacre .sheet-header--habilidad,
+  .masacre .sheet-header--equipo { --ancho: 200px; }
+}

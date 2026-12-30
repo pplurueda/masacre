@@ -57,8 +57,9 @@ node --test tests/foundry-v14.test.mjs
 ```
 
 The tests use Node's built-in runner and Foundry API doubles, not a running world.
-The six smoke tests cover initialization and manifest compatibility, sheet contexts,
-chat rolls and item messages, synchronous weapon preparation, and initiative lookup.
+The tests cover manifest and registration, rendering every sheet template in both
+languages, localization parity, chat rolls and item messages, weapon upgrades, uses,
+rank changes, one-time casualties, and initiative.
 Passing these tests does not establish full compatibility in a live Foundry world.
 See `docs/foundry-v14.md` for the manual integration checklist.
 
@@ -85,9 +86,11 @@ modules/
   dice.js                  # Dice logic (placeholder)
   dialog.js                # Dialog logic (placeholder)
   realizarTiradas.js        # Ability/casualty rolls, chat messages, initiative
+  avisos.mjs                # System notifications and delete confirmation
+  bajas.mjs                 # Chat card behaviour: one-time casualties, new-roll animation
   documents/dataModels/    # TypeDataModel subclasses for actors/items
-  objects/                 # Custom Actor/Item document classes
-  sheets/                  # ActorSheet/ItemSheet subclasses
+  objects/                 # Custom Actor/Item/Combat document classes
+  sheets/                  # ApplicationV2 sheets; shared behaviour in MasacreSheetMixin.mjs
 templates/
   sheets/actors/           # Actor sheet Handlebars templates
   sheets/items/            # Item sheet Handlebars templates
@@ -154,19 +157,18 @@ and `foundry.documents.Item`. Override `prepareDerivedData()` for computed value
 Keep data preparation synchronous, including weapon maximum-stat calculations;
 do not use async helpers or document updates during preparation.
 
-**Sheet classes** extend `foundry.appv1.sheets.ActorSheet` or
-`foundry.appv1.sheets.ItemSheet` (legacy sheets, still available in v14). Use the static getter
-`get defaultOptions()` with `foundry.utils.mergeObject(super.defaultOptions, {...})`.
-Await `super.getData(options)` before extending sheet context. Register sheets through
-`foundry.applications.apps.DocumentSheetConfig`. Use namespaced APIs for Handlebars
-(`foundry.applications.handlebars`) and chat messages (`foundry.documents.ChatMessage`).
-Chat rolls use `rolls: [roll]` and `style: CONST.CHAT_MESSAGE_STYLES.OTHER`, not legacy
-`roll` or `CONST.CHAT_MESSAGE_TYPES`.
-Use `foundry.dice.Roll` for dice and
+**Sheet classes** use ApplicationV2: `MasacreSheetMixin(ActorSheetV2 | ItemSheetV2)`.
+Declare static `DEFAULT_OPTIONS` and `PARTS`, extend `_prepareContext`, and connect
+buttons with `data-action` plus an entry in `actions`; do not add jQuery or manual
+listeners. Foundry creates the `<form>`: templates must not contain one, each part needs
+a single root element, and every button needs `type="button"`.
+Register sheets through `foundry.applications.apps.DocumentSheetConfig`. Use namespaced
+APIs for Handlebars (`foundry.applications.handlebars`) and chat messages
+(`foundry.documents.ChatMessage`). Chat rolls use `rolls: [roll]` and
+`style: CONST.CHAT_MESSAGE_STYLES.OTHER`. Use `foundry.dice.Roll` for dice and
 `foundry.documents.ChatMessage.getSpeaker({ actor })` for roll speakers.
 The configuration namespace is `CONFIG.masacre`, not `CONFIG.Masacre`.
-The current UI still uses legacy sheet listeners and jQuery; it has not been
-converted to ApplicationV2 and does not provide its native pop-out support.
+Rules and data changes belong in the document classes, not in the sheets.
 
 ### Handlebars Templates
 
@@ -181,7 +183,15 @@ converted to ApplicationV2 and does not provide its native pop-out support.
 ### LESS / CSS
 
 - Main entry: `less/masacre.less` (imports all other files).
-- One LESS file per sheet type (e.g., `charactersheetTMP.less`, `alienSheet.less`).
+- `base/` holds fonts, color variables and the reset; `components/` the shared pieces;
+  `sheets/` only what is specific to a sheet.
+- Every selector starts with `.masacre`, `.masacre-tarjeta` (chat) or `.masacre-aviso`
+  (notifications), so the rest of Foundry is never restyled.
+- Colors: petrol `#6A9893` is the Fleet, rust `#C9694A` is flesh, kills and death, black
+  is ink, bone `#E2E6E2` is where people write. Avoid pure white and saturated colors.
+- Protest Revolution only for header names, quotes and roll verdicts; Protest Strike for
+  titles and figures; Barlow Semi Condensed for text. The burst is only for dice results
+  and mission kills.
 - Use kebab-case for CSS class names.
 - The compiled output `masacre.css` should not be edited directly.
 
@@ -228,17 +238,17 @@ character flashbacks are stored in `system.flashbacks` instead. Do not assume a
   document classes, data models, sheet classes, Handlebars helpers, and template preloads.
 - The eight implemented actor/item sheets are registered as defaults for their
   respective types via `DocumentSheetConfig`, replacing the core V2 sheets.
-- Custom Handlebars helpers: `eachProperty`, `concat`, `toLowerCase`, `toUpperCase`,
-  `eq`, `times`. Partial templates load via `foundry.applications.handlebars.loadTemplates`.
-- The character sheet initializes current weapon stats when weapons are added and
-  enforces a single-rank constraint (deletes old ranks when a new one is added).
-  Applying a rank updates actor/prototype-token images and synchronizes equipment
-  and resources from `#`-separated names, searching world items before Item packs.
+- Custom Handlebars helpers: `toUpperCase` and `times`; the rest come from Foundry.
+  Partial templates load via `foundry.applications.handlebars.loadTemplates`.
+- `MasacreItem` fills current weapon stats on creation, upgrades them and tracks uses
+  (`system.used`). `MasacreActor.aplicarRango` keeps a single rank, updates images and
+  synchronizes equipment and resources from `#`-separated names, searching world items
+  before Item packs. Only the client that created the item runs it.
 - `realizarTiradas.js` handles ability and casualty rolls. During combat, ability
   rolls also set initiative. Preserve casualty formula strings such as `2d6`.
-- The `renderChatMessageHTML` hook uses native DOM listeners for the add-casualties
-  button and updates both `system.deathAliens.current` and `.total`.
-- The `combatRound` hook requests initiative resets when advancing a round.
+- `bajas.mjs` handles the add-casualties button. The flag `flags.masacre.bajas` stores the
+  actor UUID, amount and whether it was applied, so each roll counts only once.
+- `MasacreCombat` rolls the combat ability for initiative and resets it every round.
 - `modules/config.js` exports a `masacre` object with flashback configuration
   constants used by the system's `CONFIG.masacre` namespace.
 

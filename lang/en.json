@@ -1,5 +1,5 @@
 {
-    "masacre":{
+    "masacre": {
         "general": {
             "threeSixteen": "Three Sixteen",
             "name": "Name",
@@ -7,9 +7,13 @@
             "delete": "Delete",
             "info": "Info",
             "current": "Current",
-            "total": "Total"
+            "total": "Total",
+            "cancel": "Cancel",
+            "expand": "Show or hide description",
+            "changeImage": "Change image",
+            "lower": "Lower",
+            "raise": "Raise"
         },
-
         "character": {
             "rank": "Rank",
             "reputation": "Reputation",
@@ -55,7 +59,6 @@
             "historySurvivedMissions": "Survived Missions",
             "historyInjuriesSuffered": "Injuries Suffered"
         },
-
         "alien": {
             "title": "Alien",
             "alienSkillAcronym": "AS",
@@ -66,7 +69,6 @@
             "description": "Description",
             "abilities": "Special Abilities"
         },
-
         "rank": {
             "title": "Rank",
             "value": "Rank Value",
@@ -83,7 +85,6 @@
             "resources": "Resources",
             "resourcesPlaceholder": "Resources associated with this rank..."
         },
-
         "weapon": {
             "title": "Weapon",
             "stats": "Stats",
@@ -98,7 +99,6 @@
             "maximum": "Maximum",
             "upgrade": "Upgrade"
         },
-
         "resource": {
             "title": "Resource",
             "description": "Description",
@@ -106,27 +106,23 @@
             "uses": "Uses",
             "usesAbbr": "U"
         },
-
         "equipment": {
             "title": "Equipment",
             "description": "Description"
         },
-
         "medal": {
             "title": "Medal",
             "description": "Description",
             "bars": "Bars"
         },
-
         "alienHability": {
             "title": "Special Ability",
             "description": "Description"
         },
-
         "dialog": {
-            "chooseStat": "Choose a skill"
+            "deleteTitle": "Delete: {type}",
+            "deleteText": "You are about to delete \"{item}\" from {actor}. This can't be undone."
         },
-
         "roll": {
             "casualties": "Casualties Roll",
             "hability": "Roll of",
@@ -136,7 +132,32 @@
             "range": "Range",
             "formula": "Roll",
             "result": "Result",
-            "addCasualties": "Add casualties to counter"
+            "addCasualties": "Add casualties to counter",
+            "success": "Hell yeah!",
+            "failure": "You blew it",
+            "casualtiesAdded": "Kills added"
+        },
+        "notice": {
+            "casualtiesAdded": "Kills added. {mission} so far this mission.",
+            "actorNotFound": "Can't find that character. It may have been deleted.",
+            "noPermission": "You can't change that character's kills.",
+            "noEquipment": "There are no equipment items in the world.",
+            "equipmentUpdated": "Equipment items updated."
+        }
+    },
+    "TYPES": {
+        "Actor": {
+            "character": "Character",
+            "alien": "Alien"
+        },
+        "Item": {
+            "weapon": "Weapon",
+            "rank": "Rank",
+            "flashback": "Flashback",
+            "alienHability": "Alien ability",
+            "equipment": "Equipment",
+            "resource": "Resource",
+            "medal": "Medal"
         }
     }
 }

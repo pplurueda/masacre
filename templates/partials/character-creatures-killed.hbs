@@ -1,11 +1,13 @@
 <section class="creatures-killed">
     <h3 class="section-title">{{toUpperCase (localize "masacre.character.deathAliens")}}</h3>
-    <div class="field">
-        <label for="total">{{localize "masacre.character.deathAliensTotal"}}</label>
-        <input name="system.deathAliens.total" type="number" value="{{actor.system.deathAliens.total}}"/>
-    </div>
-    <div class="field">
-        <label for="mision">{{localize "masacre.character.deathAliensCurrent"}}</label>
-        <input name="system.deathAliens.current" type="number" value="{{actor.system.deathAliens.current}}"/>
+    <div class="recuento">
+        <div class="estallido">
+            <label for="{{rootId}}-mission">{{localize "masacre.character.deathAliensCurrent"}}</label>
+            <input id="{{rootId}}-mission" name="system.deathAliens.current" type="number" min="0" step="1" value="{{system.deathAliens.current}}"/>
+        </div>
+        <div class="placa-total">
+            <label for="{{rootId}}-total">{{localize "masacre.character.deathAliensTotal"}}</label>
+            <input id="{{rootId}}-total" name="system.deathAliens.total" type="number" min="0" step="1" value="{{system.deathAliens.total}}"/>
+        </div>
     </div>
 </section>

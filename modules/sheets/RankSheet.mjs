@@ -1,35 +1,27 @@
-import {masacre} from "../config.js"
+import { MasacreSheetMixin } from "./MasacreSheetMixin.mjs";
 
-export class RankSheet extends foundry.appv1.sheets.ItemSheet {
+const RUTA = "systems/masacre/templates";
 
-    constructor(actor, options) {
+export class RankSheet extends MasacreSheetMixin(foundry.applications.sheets.ItemSheetV2) {
 
-        super(actor, options);
+    static DEFAULT_OPTIONS = {
+        classes: ["rankSheet"],
+        position: { width: 550, height: 850 }
+    };
 
-        //Hooks.on("createItem", this._itemCreado);
-    }
+    static PARTS = {
+        cabecera: { template: `${RUTA}/partials/sheet-header.hbs` },
+        cuerpo: { template: `${RUTA}/sheets/items/rankSheet.hbs`, scrollable: [""] }
+    };
 
-    static get defaultOptions() {
-        return foundry.utils.mergeObject(super.defaultOptions, {
-            classes: ["masacre", "sheet", "rankSheet"],
-            width: 550,
-            height: 850
+    async _prepareContext(options) {
+        const context = await super._prepareContext(options);
+        const { system } = this.document;
+        return Object.assign(context, {
+            ilustracion: "rango",
+            descripcion: await this._enriquecer(system.description),
+            cita: await this._enriquecer(system.quote),
+            responsabilidad: await this._enriquecer(system.responsibility)
         });
-    }
-
-    get template() {
-        return `systems/masacre/templates/sheets/items/rankSheet.hbs`;
-    } 
-
-    async getData(options = {}) {
-        const context = await super.getData(options);
-
-        context.config = CONFIG.masacre;
-        context.item = this.item;
-        context.system = this.item.system;
-        context.owner = this.item.isOwner;
-        context.editable = this.isEditable;
-        
-        return context;
     }
 }
