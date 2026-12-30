@@ -2,10 +2,10 @@
     "id": "masacre",
     "title": "3:16 Masacre en la Galaxia",
     "description": "Sistema para jugar a 3:16 Masacre en la Galaxia",
-    "version": "2.1.0",
+    "version": "2.1.1",
     "url": "https://github.com/pplurueda/masacre",
-    "manifest": "https://github.com/pplurueda/masacre/releases/download/v2.1.0/system.json",
-    "download": "https://github.com/pplurueda/masacre/releases/download/v2.1.0/masacre.zip",
+    "manifest": "https://github.com/pplurueda/masacre/releases/download/v2.1.1/system.json",
+    "download": "https://github.com/pplurueda/masacre/releases/download/v2.1.1/masacre.zip",
     "compatibility": {
         "minimum": "14",
         "verified": "14",
